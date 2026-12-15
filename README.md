@@ -1,12 +1,18 @@
-# EMBER & ROOT (`emberandroot.store`)
+# EMBER & ROOT (`embernroot.co.uk`)
 
-Storefront and brand presentation for **Ember & Root** (`emberandroot.store`), using the **transparent-border label design** across:
-- **500ml brown glass bottle** (concentrate)
-- **330ml ready-to-drink can & bottle** (ready-mixed with sparkling water)
-- **SodaStream concentrate**
+Official storefront for **Ember & Root** (`embernroot.co.uk`), deployed via **Cloudflare Pages** and featuring the **Full-Bleed Ornamental Apothecary Label** design across:
+- **500ml brown glass bottle** (20-serve concentrate)
+- **330ml ready-to-drink can & bottle** (pre-mixed with sparkling water)
+- **SodaStream concentrate** (500ml carbonator-ready bottle)
+
+## Cloudflare Pages Deployment Settings
+- **Framework preset:** `None`
+- **Build command:** *(blank)*
+- **Build output directory:** `/`
+- **Custom domain:** `embernroot.co.uk` (configured in Cloudflare Pages → Custom domains)
 
 ## 5 Store Products
-1. `ER-500-BG` — **Fiery Ginger 500ml Brown Bottle** (£22.00)
+1. `ER-500-BG` — **Fiery Ginger 500ml Classic Bottle** (£22.00)
 2. `ER-330-CAN` — **Fiery Ginger 330ml Sparkling Can** (£3.80)
 3. `ER-330-BTL` — **Fiery Ginger 330ml Sparkling Bottle** (£4.20)
 4. `ER-SS-CONC` — **SodaStream Botanical Concentrate** (£21.00)
