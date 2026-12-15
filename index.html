@@ -1,34 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMBER &amp; ROOT — Botanical Aperitif (emberandroot.store)</title>
+  <title>EMBER &amp; ROOT — Botanical Aperitif (embernroot.co.uk)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-charcoal: #14100E;
-      --bg-surface: #1D1714;
-      --bg-surface-elevated: #261E1A;
-      --bg-parchment: #F5EFE6;
-      --bg-parchment-alt: #EBE2D3;
-      --ink-light: #F7F2EA;
-      --ink-light-muted: #C4B8A8;
-      --ink-dark: #1A1412;
-      --ink-dark-muted: #5A4E46;
+      --bg-umber: #26160D;
+      --bg-umber-deep: #1B0F08;
+      --bg-umber-card: #301C11;
+      --bg-parchment: #F3EAD9;
+      --bg-parchment-soft: #FAF4E8;
+      --cream: #F3E5CE;
+      --cream-bright: #FDF7EC;
+      --cream-muted: #D2C0A4;
+      --ink-dark: #26160D;
+      --ink-dark-muted: #5C4332;
       --copper: #C86D3B;
-      --copper-light: #E08A56;
-      --copper-dark: #9B4E23;
-      --amber-glass: #4A220B;
-      --border-dark: rgba(247, 242, 234, 0.12);
-      --border-light: rgba(26, 20, 18, 0.14);
+      --copper-light: #E2925B;
+      --gold-line: rgba(243, 229, 206, 0.34);
+      --gold-line-strong: rgba(243, 229, 206, 0.62);
+      --dark-line: rgba(38, 22, 13, 0.24);
       --radius-sm: 4px;
-      --radius-md: 10px;
-      --radius-lg: 16px;
-      --shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.28);
-      --shadow-card: 0 10px 26px rgba(26, 20, 18, 0.08);
+      --radius-md: 8px;
+      --shadow-deep: 0 18px 42px rgba(10, 5, 2, 0.45);
+      --shadow-soft: 0 10px 28px rgba(38, 22, 13, 0.1);
       --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -36,16 +35,24 @@
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-charcoal);
-      color: var(--ink-light);
+      background-color: var(--bg-umber);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 109, 59, 0.14), transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(16, 8, 4, 0.5), transparent 60%);
+      color: var(--cream);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
     h1, h2, h3, h4, .font-serif {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.08em;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -53,403 +60,428 @@
     button { cursor: pointer; border: none; background: none; }
 
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--copper-light); margin-bottom: 12px;
+
+    /* Ornamental Label Frame Helpers */
+    .label-frame-dark {
+      position: relative;
+      border: 1.5px solid var(--gold-line-strong);
+      padding: 6px;
+      background: linear-gradient(180deg, rgba(48, 28, 17, 0.94) 0%, rgba(33, 19, 11, 0.96) 100%);
+      box-shadow: var(--shadow-deep);
     }
-    .eyebrow::before {
-      content: ""; width: 22px; height: 1px; background: currentColor; opacity: 0.75;
+    .label-frame-dark-inner {
+      border: 1px solid var(--gold-line);
+      padding: 28px 24px;
+      position: relative;
     }
+
+    .label-frame-light {
+      position: relative;
+      border: 1.5px solid rgba(38, 22, 13, 0.35);
+      padding: 5px;
+      background: var(--bg-parchment-soft);
+      box-shadow: var(--shadow-soft);
+    }
+    .label-frame-light-inner {
+      border: 1px solid rgba(38, 22, 13, 0.2);
+      padding: 22px 20px;
+    }
+
+    .flourish-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .flourish-eyebrow::before,
+    .flourish-eyebrow::after {
+      content: "❧"; font-size: 0.95rem; color: var(--copper-light); opacity: 0.9;
+    }
+    .band-parchment .flourish-eyebrow { color: var(--ink-dark); }
+    .band-parchment .flourish-eyebrow::before,
+    .band-parchment .flourish-eyebrow::after { color: var(--copper); }
+
     .section-title {
-      font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.08; margin-bottom: 16px;
+      font-size: clamp(2.15rem, 4.2vw, 3.3rem); line-height: 1.08; margin-bottom: 14px;
     }
     .section-lead {
-      font-size: 1.05rem; max-width: 660px; opacity: 0.88;
+      font-size: 1.03rem; max-width: 670px; opacity: 0.9;
     }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: var(--radius-sm); font-weight: 600;
-      font-size: 0.9rem; letter-spacing: 0.03em; transition: var(--transition);
-      white-space: nowrap;
+      padding: 12px 22px; border-radius: 2px; font-weight: 600;
+      font-size: 0.86rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: var(--transition); white-space: nowrap;
     }
-    .btn-primary { background: var(--copper); color: #FFFDF9; }
+    .btn-primary {
+      background: var(--cream); color: var(--ink-dark);
+      border: 1px solid var(--cream-bright);
+    }
     .btn-primary:hover {
-      background: var(--copper-light); color: var(--ink-dark); transform: translateY(-1px);
+      background: var(--copper-light); color: var(--bg-umber-deep);
+      border-color: var(--copper-light); transform: translateY(-1px);
     }
-    .btn-outline-light {
-      border: 1px solid rgba(247, 242, 234, 0.28); color: var(--ink-light);
+    .btn-outline-cream {
+      border: 1px solid var(--gold-line-strong); color: var(--cream);
+      background: rgba(243, 229, 206, 0.04);
     }
-    .btn-outline-light:hover {
-      border-color: var(--copper-light); color: var(--copper-light);
-      background: rgba(200, 109, 59, 0.08);
+    .btn-outline-cream:hover {
+      border-color: var(--cream-bright); background: rgba(243, 229, 206, 0.12);
     }
-    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+    .btn-sm { padding: 8px 14px; font-size: 0.78rem; }
 
+    /* Topbar & Header */
     .topbar {
-      background: #0D0A08; color: var(--ink-light-muted); font-size: 0.78rem;
-      letter-spacing: 0.06em; border-bottom: 1px solid var(--border-dark);
+      background: var(--bg-umber-deep); color: var(--cream-muted); font-size: 0.75rem;
+      letter-spacing: 0.1em; border-bottom: 1px solid var(--gold-line);
     }
     .topbar-inner {
       display: flex; align-items: center; justify-content: space-between;
       min-height: 36px; gap: 16px; flex-wrap: wrap; padding: 6px 0;
     }
-    .topbar strong { color: var(--copper-light); font-weight: 600; }
+    .topbar strong { color: var(--cream-bright); font-weight: 700; }
 
     header.site-header {
       position: sticky; top: 0; z-index: 90;
-      background: rgba(20, 16, 14, 0.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-dark);
+      background: rgba(27, 15, 8, 0.95); backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--gold-line-strong);
     }
     .header-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 76px; gap: 20px;
+      height: 78px; gap: 20px;
     }
     .brand-mark { display: flex; align-items: center; gap: 12px; }
     .brand-wordmark { display: flex; flex-direction: column; line-height: 1.05; }
     .brand-wordmark .name {
-      font-family: 'Cormorant Garamond', serif; font-size: 1.45rem;
-      font-weight: 700; letter-spacing: 0.08em; color: var(--ink-light);
+      font-family: 'Cinzel', 'Cormorant Garamond', serif; font-size: 1.4rem;
+      font-weight: 700; letter-spacing: 0.1em; color: var(--cream-bright);
     }
     .brand-wordmark .sub {
-      font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--copper-light); margin-top: 2px;
+      font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--copper-light); margin-top: 3px;
     }
+
     nav.main-nav { display: flex; align-items: center; gap: 26px; }
     nav.main-nav a {
-      font-size: 0.88rem; font-weight: 500; color: var(--ink-light-muted);
-      transition: var(--transition); position: relative; padding: 4px 0;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--cream-muted); transition: var(--transition); position: relative; padding: 4px 0;
     }
-    nav.main-nav a:hover { color: var(--ink-light); }
+    nav.main-nav a:hover { color: var(--cream-bright); }
     nav.main-nav a::after {
-      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px;
-      background: var(--copper-light); transition: var(--transition);
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+      background: var(--cream); transition: var(--transition);
     }
     nav.main-nav a:hover::after { width: 100%; }
 
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .icon-btn {
       position: relative; display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 14px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-dark); background: var(--bg-surface);
-      color: var(--ink-light); font-size: 0.85rem; font-weight: 600;
-      transition: var(--transition);
+      padding: 8px 14px; border-radius: 2px;
+      border: 1px solid var(--gold-line-strong); background: var(--bg-umber-card);
+      color: var(--cream); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; transition: var(--transition);
     }
-    .icon-btn:hover { border-color: var(--copper-light); color: var(--copper-light); }
+    .icon-btn:hover { border-color: var(--cream-bright); background: rgba(243, 229, 206, 0.12); }
     .badge-count {
-      background: var(--copper); color: #FFFDF9; font-size: 0.72rem;
+      background: var(--cream); color: var(--ink-dark); font-size: 0.72rem;
       font-weight: 700; min-width: 20px; height: 20px; border-radius: 999px;
       display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
     }
     .mobile-menu-btn {
-      display: none; width: 42px; height: 42px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-dark); align-items: center; justify-content: center;
-      color: var(--ink-light);
+      display: none; width: 42px; height: 42px; border-radius: 2px;
+      border: 1px solid var(--gold-line-strong); align-items: center; justify-content: center;
+      color: var(--cream);
     }
 
+    /* Hero - Full-Bleed Ornamental Label Aesthetic */
     .hero {
-      position: relative; padding: 72px 0 84px;
-      background:
-        radial-gradient(circle at 78% 28%, rgba(200, 109, 59, 0.18), transparent 48%),
-        radial-gradient(circle at 15% 80%, rgba(122, 56, 18, 0.22), transparent 52%),
-        linear-gradient(180deg, #16110F 0%, #14100E 100%);
-      border-bottom: 1px solid var(--border-dark);
+      padding: 44px 0 68px;
+      border-bottom: 1.5px solid var(--gold-line-strong);
     }
+    .hero-outer-frame {
+      border: 2px solid var(--gold-line-strong);
+      padding: 7px;
+      background: linear-gradient(165deg, #331D11 0%, #22130B 100%);
+      box-shadow: var(--shadow-deep);
+      position: relative;
+    }
+    .hero-inner-frame {
+      border: 1px solid var(--gold-line);
+      padding: clamp(28px, 4vw, 52px);
+      position: relative;
+    }
+    .corner-ornament {
+      position: absolute; width: 34px; height: 34px; color: var(--cream); opacity: 0.78;
+      pointer-events: none;
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
     .hero-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center;
     }
     .hero h1 {
-      font-size: clamp(2.8rem, 5.6vw, 4.5rem); line-height: 1.02; margin-bottom: 20px;
+      font-size: clamp(2.65rem, 5.2vw, 4.3rem); line-height: 1.03; margin-bottom: 18px;
+      color: var(--cream-bright);
     }
     .hero h1 em { font-style: italic; color: var(--copper-light); font-weight: 400; }
     .hero-copy {
-      font-size: 1.08rem; color: var(--ink-light-muted); max-width: 560px; margin-bottom: 28px;
+      font-size: 1.04rem; color: var(--cream-muted); max-width: 560px; margin-bottom: 26px;
     }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-      padding-top: 24px; border-top: 1px solid var(--border-dark); max-width: 540px;
-    }
-    .hero-stat strong {
-      display: block; font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem; color: var(--ink-light); line-height: 1.1;
-    }
-    .hero-stat span { font-size: 0.78rem; color: var(--ink-light-muted); letter-spacing: 0.04em; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
 
-    .hero-showcase {
-      background: linear-gradient(160deg, #241C17 0%, #17120F 100%);
-      border: 1px solid rgba(200, 109, 59, 0.28); border-radius: var(--radius-lg);
-      padding: 32px; box-shadow: var(--shadow-soft); position: relative; text-align: center;
+    .hero-spec-ribbon {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 18px;
+      border: 1px solid var(--gold-line-strong);
+      background: rgba(20, 11, 6, 0.55);
+      font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.14em; color: var(--cream-bright);
     }
-    .showcase-tag {
-      position: absolute; top: 18px; right: 18px;
-      background: rgba(200, 109, 59, 0.16); border: 1px solid rgba(200, 109, 59, 0.4);
-      color: var(--copper-light); font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px;
-      border-radius: var(--radius-sm);
-    }
-    .showcase-caption {
-      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-dark);
-      display: flex; justify-content: space-between; align-items: center;
-      text-align: left; gap: 12px;
-    }
-    .showcase-caption .title {
-      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--ink-light);
-    }
-    .showcase-caption .meta { font-size: 0.8rem; color: var(--ink-light-muted); }
 
+    /* Full-Bleed Ornamental Label Card in Hero */
+    .full-label-card {
+      border: 2px solid var(--cream);
+      padding: 6px;
+      background: #2C180E;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      position: relative;
+    }
+    .full-label-card-inner {
+      border: 1px solid rgba(243, 229, 206, 0.65);
+      padding: 24px 20px 18px;
+      position: relative;
+    }
+    .fl-est {
+      font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.22em;
+      color: var(--cream); margin-bottom: 4px;
+    }
+    .fl-title {
+      font-family: 'Cinzel', serif; font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700; letter-spacing: 0.08em; color: var(--cream-bright); line-height: 1.05;
+    }
+    .fl-sub {
+      font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.24em;
+      color: var(--cream-muted); margin: 4px 0 14px;
+    }
+    .fl-emblem {
+      margin: 6px auto 12px; display: flex; justify-content: center;
+    }
+    .fl-variant {
+      font-family: 'Cinzel', serif; font-size: 1.45rem; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--cream-bright); margin-bottom: 4px;
+    }
+    .fl-botanicals {
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.02rem;
+      color: var(--cream); margin-bottom: 12px;
+    }
+    .fl-conc {
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--cream-muted); margin-bottom: 12px;
+    }
+    .fl-bottom-bar {
+      border-top: 1px solid var(--cream);
+      border-bottom: 1px solid var(--cream);
+      padding: 7px 10px;
+      font-family: 'Cinzel', serif; font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.12em; color: var(--cream-bright);
+    }
+
+    /* Bands */
     .band-parchment {
-      background: var(--bg-parchment); color: var(--ink-dark); padding: 88px 0;
+      background: var(--bg-parchment); color: var(--ink-dark); padding: 84px 0;
+      border-bottom: 1.5px solid rgba(38, 22, 13, 0.28);
     }
-    .band-charcoal {
-      background: var(--bg-charcoal); color: var(--ink-light); padding: 88px 0;
+    .band-umber {
+      background: var(--bg-umber); color: var(--cream); padding: 84px 0;
+      border-bottom: 1.5px solid var(--gold-line-strong);
     }
-    .band-parchment .eyebrow { color: var(--copper-dark); }
     .band-parchment .section-lead { color: var(--ink-dark-muted); }
 
     .story-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
-      margin-top: 40px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+      margin-top: 38px;
     }
     .story-pillars { display: grid; gap: 18px; }
-    .pillar-card {
-      background: #FFFDF9; border: 1px solid var(--border-light);
-      border-radius: var(--radius-md); padding: 22px 24px; box-shadow: var(--shadow-card);
-    }
     .pillar-top {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+      border-bottom: 1px solid rgba(38, 22, 13, 0.15); padding-bottom: 6px;
     }
     .pillar-top h3 { font-size: 1.45rem; color: var(--ink-dark); }
     .pillar-pct {
-      font-size: 0.8rem; font-weight: 700; color: var(--copper-dark);
-      background: rgba(200, 109, 59, 0.12); padding: 3px 9px; border-radius: 999px;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--cream-bright);
+      background: var(--bg-umber); padding: 4px 10px; border-radius: 2px;
     }
-    .pillar-card p { font-size: 0.94rem; color: var(--ink-dark-muted); }
+    .pillar-card p { font-size: 0.93rem; color: var(--ink-dark-muted); }
 
-    .ritual-box {
-      background: var(--bg-surface); color: var(--ink-light);
-      border-radius: var(--radius-lg); padding: 32px; border: 1px solid var(--border-dark);
-      box-shadow: var(--shadow-soft);
-    }
     .ritual-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: #120E0C; padding: 6px; border-radius: var(--radius-sm);
-      margin-bottom: 24px;
+      background: var(--bg-umber-deep); padding: 6px; border: 1px solid var(--gold-line);
+      margin-bottom: 22px;
     }
     .ritual-tab {
-      padding: 9px 10px; border-radius: var(--radius-sm); font-size: 0.8rem;
-      font-weight: 600; color: var(--ink-light-muted); transition: var(--transition);
+      padding: 9px 10px; font-family: 'Cinzel', serif; font-size: 0.74rem;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cream-muted); transition: var(--transition);
     }
-    .ritual-tab.active { background: var(--copper); color: #FFFDF9; }
-    .recipe-steps { list-style: none; display: grid; gap: 14px; margin: 18px 0 24px; }
+    .ritual-tab.active { background: var(--cream); color: var(--ink-dark); }
+    .recipe-steps { list-style: none; display: grid; gap: 14px; margin: 18px 0 22px; }
     .recipe-steps li {
-      display: flex; gap: 12px; align-items: flex-start; font-size: 0.93rem;
-      color: var(--ink-light-muted);
+      display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem;
+      color: var(--cream-muted);
     }
     .step-num {
-      flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
-      background: rgba(200, 109, 59, 0.18); border: 1px solid var(--copper-light);
-      color: var(--copper-light); font-size: 0.76rem; font-weight: 700;
+      flex-shrink: 0; width: 24px; height: 24px;
+      border: 1px solid var(--cream); color: var(--cream-bright);
+      font-family: 'Cinzel', serif; font-size: 0.74rem; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
     }
     .calc-bar {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md); padding: 16px;
-      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(20, 11, 6, 0.55); border: 1px solid var(--gold-line);
+      padding: 15px; display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap;
     }
-    .calc-bar label { font-size: 0.84rem; color: var(--ink-light-muted); }
-    .calc-bar input[type="range"] { accent-color: var(--copper); width: 120px; }
-    .calc-readout { font-size: 0.88rem; font-weight: 600; color: var(--copper-light); }
+    .calc-bar label { font-size: 0.84rem; color: var(--cream-muted); }
+    .calc-bar input[type="range"] { accent-color: var(--cream); width: 120px; }
+    .calc-readout {
+      font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.06em; color: var(--cream-bright);
+    }
 
+    /* Products Grid */
     .products-header {
       display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 24px; flex-wrap: wrap; margin-bottom: 42px;
+      gap: 24px; flex-wrap: wrap; margin-bottom: 40px;
     }
     .products-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
     }
     .product-card {
-      background: var(--bg-surface); border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md); overflow: hidden; display: flex;
-      flex-direction: column; transition: var(--transition);
+      border: 1.5px solid var(--gold-line-strong);
+      padding: 5px;
+      background: var(--bg-umber-card);
+      display: flex; flex-direction: column; transition: var(--transition);
     }
     .product-card:hover {
-      transform: translateY(-4px); border-color: rgba(200, 109, 59, 0.45);
-      box-shadow: var(--shadow-soft);
+      transform: translateY(-4px); border-color: var(--cream-bright);
+      box-shadow: var(--shadow-deep);
+    }
+    .product-card-inner {
+      border: 1px solid var(--gold-line);
+      display: flex; flex-direction: column; flex: 1;
     }
     .product-visual {
-      background: radial-gradient(circle at 50% 35%, rgba(200, 109, 59, 0.16), #16110E 75%);
-      padding: 28px 20px; display: flex; align-items: center; justify-content: center;
-      position: relative; min-height: 230px; border-bottom: 1px solid var(--border-dark);
+      background: radial-gradient(circle at 50% 40%, rgba(200, 109, 59, 0.2), #1B0F08 80%);
+      padding: 26px 18px; display: flex; align-items: center; justify-content: center;
+      position: relative; min-height: 230px; border-bottom: 1px solid var(--gold-line);
     }
     .product-badge {
-      position: absolute; top: 14px; left: 14px;
-      background: rgba(20, 16, 14, 0.85); border: 1px solid rgba(224, 138, 86, 0.45);
-      color: var(--copper-light); font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px;
-      border-radius: var(--radius-sm);
+      position: absolute; top: 12px; left: 12px;
+      background: var(--bg-umber-deep); border: 1px solid var(--gold-line-strong);
+      color: var(--cream); font-family: 'Cinzel', serif; font-size: 0.66rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 9px;
     }
     .product-body {
-      padding: 22px; display: flex; flex-direction: column; flex: 1;
+      padding: 20px; display: flex; flex-direction: column; flex: 1;
     }
     .product-sku {
-      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--copper-light); margin-bottom: 4px;
+      font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--copper-light); margin-bottom: 4px;
     }
     .product-title {
-      font-size: 1.55rem; line-height: 1.15; color: var(--ink-light); margin-bottom: 8px;
+      font-size: 1.5rem; line-height: 1.15; color: var(--cream-bright); margin-bottom: 8px;
     }
     .product-desc {
-      font-size: 0.88rem; color: var(--ink-light-muted); margin-bottom: 16px; flex: 1;
+      font-size: 0.88rem; color: var(--cream-muted); margin-bottom: 16px; flex: 1;
     }
     .product-meta {
-      font-size: 0.78rem; color: var(--ink-light-muted); padding: 10px 0;
-      border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark);
-      margin-bottom: 16px; display: flex; justify-content: space-between; gap: 8px;
+      font-size: 0.76rem; color: var(--cream); padding: 9px 0;
+      border-top: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line);
+      margin-bottom: 14px; display: flex; justify-content: space-between; gap: 8px;
     }
     .product-price-row {
       display: flex; align-items: baseline; justify-content: space-between;
       margin-bottom: 14px;
     }
     .price-now {
-      font-family: 'Cormorant Garamond', serif; font-size: 1.75rem;
-      font-weight: 700; color: var(--ink-light);
+      font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+      font-weight: 700; color: var(--cream-bright);
     }
-    .price-unit { font-size: 0.78rem; color: var(--ink-light-muted); }
+    .price-unit { font-size: 0.76rem; color: var(--cream-muted); }
     .product-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 
+    /* Label Showcase Section */
     .label-preview-grid {
-      display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: start;
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start;
       margin-top: 38px;
     }
-    .transparent-label-stage {
-      background:
-        repeating-conic-gradient(#E5DDD0 0% 25%, #F7F2EA 0% 50%) 0 0 / 20px 20px;
-      border: 1px solid rgba(26, 20, 18, 0.22);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      box-shadow: var(--shadow-card);
-    }
-    .label-stage-caption {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--ink-dark-muted);
-      text-align: center; margin-bottom: 14px;
-    }
-    .label-sheet-transparent {
-      background: transparent;
-      color: var(--ink-dark);
-      padding: 20px 18px;
-      position: relative;
-    }
-    .label-front-head {
-      text-align: center;
-      border-bottom: 1px solid rgba(26, 20, 18, 0.22);
-      padding-bottom: 16px; margin-bottom: 16px;
-    }
-    .label-est {
-      font-size: 0.72rem; letter-spacing: 0.25em; font-weight: 700;
-      color: var(--copper-dark); text-transform: uppercase;
-    }
-    .label-brand-lg {
-      font-family: 'Cormorant Garamond', serif; font-size: 2.3rem;
-      font-weight: 700; letter-spacing: 0.06em; line-height: 1.05; margin: 4px 0;
-    }
-    .label-sub-lg {
-      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--ink-dark-muted);
-    }
-    .label-emblem-wrap { display: flex; justify-content: center; margin: 12px 0; }
-    .label-flavor-line {
-      text-align: center;
-      border-top: 1px solid rgba(26, 20, 18, 0.22);
-      padding-top: 14px;
-    }
-    .label-flavor-line strong {
-      display: block; font-family: 'Cormorant Garamond', serif;
-      font-size: 1.32rem; letter-spacing: 0.08em;
-    }
-    .label-flavor-line span {
-      font-size: 0.8rem; color: var(--ink-dark-muted); display: block; margin: 4px 0 8px;
-    }
-    .label-spec-strip {
-      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em;
-      color: var(--copper-dark); text-transform: uppercase;
-    }
-
     .spec-cards { display: grid; gap: 16px; }
-    .spec-card {
-      background: #FFFDF9; border: 1px solid var(--border-light);
-      border-radius: var(--radius-md); padding: 20px 22px;
-    }
-    .spec-card h4 { font-size: 1.3rem; margin-bottom: 6px; color: var(--ink-dark); }
+    .spec-card h4 { font-size: 1.35rem; margin-bottom: 6px; color: var(--ink-dark); }
     .spec-card p, .spec-card li { font-size: 0.89rem; color: var(--ink-dark-muted); }
-    .spec-card ul { padding-left: 18px; margin-top: 6px; display: grid; gap: 4px; }
+    .spec-card ul { padding-left: 18px; margin-top: 6px; display: grid; gap: 5px; }
     .nutri-table {
       width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem;
     }
     .nutri-table th, .nutri-table td {
-      padding: 6px 8px; border-bottom: 1px solid var(--border-light); text-align: left;
+      padding: 6px 8px; border-bottom: 1px solid var(--dark-line); text-align: left;
     }
     .nutri-table th { color: var(--ink-dark); font-weight: 700; }
     .nutri-table td { color: var(--ink-dark-muted); }
 
+    /* Contact Section */
     .contact-grid {
-      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; margin-top: 36px;
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; margin-top: 36px;
     }
-    .contact-info-card {
-      background: var(--bg-surface); border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md); padding: 28px; display: grid; gap: 20px;
-      align-content: start;
-    }
+    .contact-item { margin-bottom: 18px; }
+    .contact-item:last-child { margin-bottom: 0; }
     .contact-item h4 {
-      font-size: 1.25rem; color: var(--copper-light); margin-bottom: 4px;
+      font-family: 'Cinzel', serif; font-size: 1.05rem; letter-spacing: 0.08em;
+      color: var(--cream-bright); margin-bottom: 4px;
     }
-    .contact-item p { font-size: 0.9rem; color: var(--ink-light-muted); }
+    .contact-item p { font-size: 0.9rem; color: var(--cream-muted); }
 
-    .form-card {
-      background: var(--bg-surface); border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md); padding: 28px;
-    }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-group { margin-bottom: 14px; }
     .form-group label {
-      display: block; font-size: 0.8rem; font-weight: 600;
-      color: var(--ink-light-muted); margin-bottom: 6px;
+      display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--cream-muted); margin-bottom: 6px;
     }
     .form-control {
-      width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
-      border: 1px solid rgba(247, 242, 234, 0.2); background: #14100E;
-      color: var(--ink-light); font-size: 0.9rem; transition: var(--transition);
+      width: 100%; padding: 10px 12px; border-radius: 2px;
+      border: 1px solid var(--gold-line-strong); background: var(--bg-umber-deep);
+      color: var(--cream-bright); font-size: 0.9rem; transition: var(--transition);
     }
-    .form-control:focus {
-      outline: none; border-color: var(--copper-light);
-    }
+    .form-control:focus { outline: none; border-color: var(--cream-bright); }
     textarea.form-control { min-height: 100px; resize: vertical; }
 
+    /* Footer */
     footer.site-footer {
-      background: #0D0A08; border-top: 1px solid var(--border-dark);
-      padding: 54px 0 28px; color: var(--ink-light-muted);
+      background: var(--bg-umber-deep); padding: 54px 0 28px; color: var(--cream-muted);
     }
     .footer-grid {
       display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px;
-      padding-bottom: 36px; border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 36px; border-bottom: 1px solid var(--gold-line);
     }
     .footer-col h5 {
-      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
-      color: var(--ink-light); margin-bottom: 12px;
+      font-family: 'Cinzel', serif; font-size: 0.95rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--cream-bright); margin-bottom: 12px;
     }
     .footer-col ul { list-style: none; display: grid; gap: 8px; font-size: 0.86rem; }
-    .footer-col a:hover { color: var(--copper-light); }
+    .footer-col a:hover { color: var(--cream-bright); text-decoration: underline; }
     .footer-bottom {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 12px; padding-top: 22px; font-size: 0.8rem;
     }
 
+    /* Drawers & Modals */
     .drawer-backdrop, .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      position: fixed; inset: 0; background: rgba(10, 5, 2, 0.78);
       backdrop-filter: blur(4px); z-index: 200; display: none;
       align-items: center; justify-content: center; padding: 16px;
     }
@@ -457,109 +489,98 @@
     .drawer-backdrop.open { justify-content: flex-end; padding: 0; }
 
     .cart-drawer {
-      width: 100%; max-width: 440px; height: 100%; background: var(--bg-surface);
-      border-left: 1px solid var(--border-dark); display: flex; flex-direction: column;
-      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.5);
+      width: 100%; max-width: 440px; height: 100%; background: var(--bg-umber);
+      border-left: 1.5px solid var(--gold-line-strong); display: flex; flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.6);
     }
     .drawer-head {
-      padding: 20px 22px; border-bottom: 1px solid var(--border-dark);
+      padding: 20px 22px; border-bottom: 1px solid var(--gold-line);
       display: flex; align-items: center; justify-content: space-between;
     }
-    .drawer-head h3 { font-size: 1.6rem; }
+    .drawer-head h3 { font-family: 'Cinzel', serif; font-size: 1.35rem; letter-spacing: 0.08em; }
     .close-x {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid var(--border-dark); color: var(--ink-light);
-      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border: 1px solid var(--gold-line-strong);
+      color: var(--cream); display: inline-flex; align-items: center; justify-content: center;
       font-size: 1.1rem;
     }
-    .close-x:hover { border-color: var(--copper-light); color: var(--copper-light); }
+    .close-x:hover { border-color: var(--cream-bright); background: rgba(243, 229, 206, 0.12); }
 
     .shipping-meter {
-      padding: 12px 22px; background: rgba(200, 109, 59, 0.1);
-      border-bottom: 1px solid var(--border-dark); font-size: 0.8rem;
+      padding: 12px 22px; background: var(--bg-umber-deep);
+      border-bottom: 1px solid var(--gold-line); font-size: 0.8rem;
     }
     .meter-track {
-      height: 5px; background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px; overflow: hidden; margin-top: 7px;
+      height: 5px; background: rgba(243, 229, 206, 0.14);
+      overflow: hidden; margin-top: 7px;
     }
-    .meter-fill {
-      height: 100%; background: var(--copper-light); width: 0%;
-      transition: width 0.3s ease;
-    }
+    .meter-fill { height: 100%; background: var(--cream); width: 0%; transition: width 0.3s ease; }
 
     .drawer-body {
       padding: 18px 22px; flex: 1; overflow-y: auto; display: grid;
       gap: 14px; align-content: start;
     }
     .cart-item {
-      background: #15110E; border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md); padding: 12px 14px;
-      display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+      background: var(--bg-umber-card); border: 1px solid var(--gold-line);
+      padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
     }
-    .cart-item-title { font-weight: 600; font-size: 0.92rem; }
-    .cart-item-sub { font-size: 0.78rem; color: var(--ink-light-muted); }
+    .cart-item-title { font-weight: 600; font-size: 0.92rem; color: var(--cream-bright); }
+    .cart-item-sub { font-size: 0.78rem; color: var(--cream-muted); }
     .qty-ctrl {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--bg-surface); border: 1px solid var(--border-dark);
-      border-radius: var(--radius-sm); padding: 2px 6px;
+      background: var(--bg-umber-deep); border: 1px solid var(--gold-line);
+      padding: 2px 6px;
     }
-    .qty-ctrl button {
-      width: 22px; height: 22px; color: var(--ink-light); font-weight: 700;
-    }
-    .qty-ctrl button:hover { color: var(--copper-light); }
+    .qty-ctrl button { width: 22px; height: 22px; color: var(--cream); font-weight: 700; }
 
     .drawer-foot {
-      padding: 18px 22px; border-top: 1px solid var(--border-dark);
-      background: #16110E; display: grid; gap: 10px;
+      padding: 18px 22px; border-top: 1px solid var(--gold-line-strong);
+      background: var(--bg-umber-deep); display: grid; gap: 10px;
     }
     .promo-row { display: flex; gap: 8px; }
     .summary-line {
-      display: flex; justify-content: space-between; font-size: 0.88rem;
-      color: var(--ink-light-muted);
+      display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--cream-muted);
     }
     .summary-total {
       display: flex; justify-content: space-between; font-size: 1.15rem;
-      font-weight: 700; color: var(--ink-light); padding-top: 6px;
-      border-top: 1px solid var(--border-dark);
+      font-weight: 700; color: var(--cream-bright); padding-top: 6px;
+      border-top: 1px solid var(--gold-line);
     }
 
     .modal-dialog {
       width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto;
-      background: var(--bg-surface); border: 1px solid var(--border-dark);
-      border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-soft);
+      background: var(--bg-umber); border: 1.5px solid var(--gold-line-strong);
+      padding: 26px; box-shadow: var(--shadow-deep);
     }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 18px; padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--gold-line);
     }
-    .modal-head h3 { font-size: 1.7rem; }
+    .modal-head h3 { font-family: 'Cinzel', serif; font-size: 1.35rem; letter-spacing: 0.06em; }
 
     .receipt-box {
-      background: #FBF7F0; color: var(--ink-dark); border-radius: var(--radius-md);
-      padding: 24px; border: 1px solid rgba(26, 20, 18, 0.2);
+      background: var(--bg-parchment-soft); color: var(--ink-dark);
+      padding: 24px; border: 1.5px solid rgba(38, 22, 13, 0.35);
     }
     .receipt-header {
       display: flex; justify-content: space-between; align-items: flex-start;
-      border-bottom: 1px dashed rgba(26, 20, 18, 0.25); padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(38, 22, 13, 0.3); padding-bottom: 14px;
       margin-bottom: 14px; gap: 12px;
     }
     .receipt-items {
-      list-style: none; border-bottom: 1px dashed rgba(26, 20, 18, 0.25);
-      padding-bottom: 12px; margin-bottom: 12px; display: grid; gap: 6px;
-      font-size: 0.88rem;
+      list-style: none; border-bottom: 1px dashed rgba(38, 22, 13, 0.3);
+      padding-bottom: 12px; margin-bottom: 12px; display: grid; gap: 6px; font-size: 0.88rem;
     }
     .receipt-items li { display: flex; justify-content: space-between; }
 
     .order-history-card {
-      background: #15110E; border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px;
+      background: var(--bg-umber-card); border: 1px solid var(--gold-line);
+      padding: 16px; margin-bottom: 12px;
     }
     .status-pill {
       display: inline-block; font-size: 0.72rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 9px;
-      border-radius: 999px; background: rgba(74, 168, 114, 0.16);
-      color: #77D39C; border: 1px solid rgba(119, 211, 156, 0.35);
+      background: rgba(243, 229, 206, 0.14); color: var(--cream-bright);
+      border: 1px solid var(--gold-line-strong);
     }
 
     .toast-container {
@@ -567,10 +588,9 @@
       display: grid; gap: 8px; max-width: 340px;
     }
     .toast {
-      background: #241C17; color: var(--ink-light);
-      border: 1px solid var(--copper-light); border-radius: var(--radius-sm);
-      padding: 12px 16px; font-size: 0.86rem; box-shadow: var(--shadow-soft);
-      animation: fadeSlideIn 0.25s ease;
+      background: var(--bg-umber-deep); color: var(--cream-bright);
+      border: 1px solid var(--cream); padding: 12px 16px; font-size: 0.86rem;
+      box-shadow: var(--shadow-deep); animation: fadeSlideIn 0.25s ease;
     }
     @keyframes fadeSlideIn {
       from { opacity: 0; transform: translateY(10px); }
@@ -578,16 +598,14 @@
     }
 
     @media (max-width: 980px) {
-      .hero-grid, .story-grid, .label-preview-grid, .contact-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero-grid, .story-grid, .label-preview-grid, .contact-grid { grid-template-columns: 1fr; }
       .products-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 720px) {
       nav.main-nav {
-        display: none; position: absolute; top: 76px; left: 0; right: 0;
-        background: #14100E; border-bottom: 1px solid var(--border-dark);
+        display: none; position: absolute; top: 78px; left: 0; right: 0;
+        background: var(--bg-umber-deep); border-bottom: 1px solid var(--gold-line-strong);
         flex-direction: column; padding: 18px 24px; gap: 14px;
       }
       nav.main-nav.open { display: flex; }
@@ -601,42 +619,56 @@
 </head>
 <body>
 
+  <!-- Reusable SVG Symbols: Engraved Botanical Emblem + Ornamental Corner Flourish -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <g id="corner-flourish" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <path d="M2 28 C2 12, 12 2, 28 2" />
+        <path d="M6 22 C6 11, 11 6, 22 6" />
+        <path d="M10 14 C14 14, 14 10, 10 10 C7 10, 7 15, 12 16" />
+        <circle cx="5" cy="5" r="1.4" fill="currentColor" />
+      </g>
+
       <g id="emblem-woodcut" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="48" cy="48" r="44" stroke-width="1.4" opacity="0.55" />
-        <circle cx="48" cy="48" r="39" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.45" />
-        <path d="M24 54 C24 43, 33 38, 41 42 C44 33, 55 31, 61 38 C68 37, 74 42, 72 49 C70 55, 62 56, 56 53 C53 61, 41 63, 33 59 C28 62, 24 59, 24 54 Z" fill="currentColor" fill-opacity="0.14" stroke-width="1.8" />
-        <path d="M31 48 L36 53 M45 40 L50 46 M57 44 L62 49 M41 55 L46 50" stroke-width="1.2" opacity="0.7" />
-        <path d="M38 66 C48 63, 61 65, 73 72 C65 74, 54 73, 43 69 Z" fill="#C86D3B" fill-opacity="0.25" stroke="#C86D3B" stroke-width="1.6" />
-        <path d="M68 69 L76 74" stroke="#C86D3B" stroke-width="1.6" />
+        <ellipse cx="48" cy="48" rx="34" ry="42" stroke-width="1.4" opacity="0.82" />
+        <ellipse cx="48" cy="48" rx="30" ry="38" stroke-width="0.7" opacity="0.45" />
+        <!-- Ginger rhizome -->
+        <path d="M24 52 C22 42, 31 36, 38 40 C40 30, 50 28, 56 35 C63 33, 69 39, 67 46 C65 52, 57 53, 52 50 C49 59, 38 62, 30 57 C26 60, 24 57, 24 52 Z"
+              fill="currentColor" fill-opacity="0.16" stroke-width="1.7" />
+        <path d="M30 46 L35 51 M43 38 L48 44 M54 42 L59 47 M39 53 L44 48" stroke-width="1.1" opacity="0.75" />
+        <!-- Chili pepper -->
+        <path d="M34 72 C42 64, 52 50, 62 34 C66 37, 65 48, 56 60 C47 71, 38 75, 34 72 Z"
+              fill="currentColor" fill-opacity="0.24" stroke-width="1.7" />
+        <path d="M62 34 C65 28, 69 25, 73 25" stroke-width="1.6" />
       </g>
     </defs>
   </svg>
 
+  <!-- Top Announcement Bar -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <span><strong>EMBERANDROOT.STORE</strong> &bull; 500ML BROWN GLASS &bull; 330ML RTD CAN &amp; BOTTLE &bull; SODASTREAM CONCENTRATE</span>
-      <span>FREE SHIPPING OVER <strong>&pound;45</strong> &bull; CODE <strong>RITUAL10</strong> FOR 10% OFF</span>
+      <span><strong>EMBERNROOT.CO.UK</strong> &bull; 500ML BROWN GLASS &bull; 330ML RTD CAN &amp; BOTTLE &bull; SODASTREAM CONCENTRATE</span>
+      <span>FREE UK SHIPPING OVER <strong>&pound;45</strong> &bull; CODE <strong>RITUAL10</strong> FOR 10% OFF</span>
     </div>
   </div>
 
+  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-mark" aria-label="Ember and Root Store Home">
-        <svg width="42" height="42" style="color: var(--copper-light);">
+      <a href="#top" class="brand-mark" aria-label="Ember and Root UK Store Home">
+        <svg width="42" height="42" style="color: var(--cream);">
           <use href="#emblem-woodcut"></use>
         </svg>
         <span class="brand-wordmark">
           <span class="name">EMBER &amp; ROOT</span>
-          <span class="sub">emberandroot.store</span>
+          <span class="sub">embernroot.co.uk</span>
         </span>
       </a>
 
       <nav class="main-nav" id="mainNav">
         <a href="#story">Formats &amp; Serve</a>
         <a href="#shop">Shop (5)</a>
-        <a href="#label">Transparent Label</a>
+        <a href="#label">Ornamental Label</a>
         <a href="#contact">Contact &amp; Trade</a>
       </nav>
 
@@ -656,127 +688,162 @@
     </div>
   </header>
 
+  <!-- Hero Section Framed in the Full-Bleed Ornamental Apothecary Label -->
   <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">emberandroot.store &bull; Est. 2026</div>
-        <h1>The 6 PM ritual, <em>unapologetically</em> fiery.</h1>
-        <p class="hero-copy">
-          Crafted with cold-pressed ginger juice, raw apple cider vinegar, wild blossom honey, and slow chilli warmth.
-          Available in <strong>500ml brown glass bottles</strong>, <strong>330ml ready-to-drink cans &amp; bottles</strong> with sparkling water, and <strong>SodaStream concentrate</strong>.
-        </p>
-        <div class="hero-ctas">
-          <a href="#shop" class="btn btn-primary">Shop the 5 Products</a>
-          <a href="#label" class="btn btn-outline-light">Transparent Label Spec</a>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <strong>0.0%</strong>
-            <span>Alcohol by volume</span>
-          </div>
-          <div class="hero-stat">
-            <strong>3 Formats</strong>
-            <span>500ml &bull; 330ml RTD &bull; SodaStream</span>
-          </div>
-          <div class="hero-stat">
-            <strong>5</strong>
-            <span>Curated store products</span>
-          </div>
-        </div>
-      </div>
+    <div class="container">
+      <div class="hero-outer-frame">
+        <div class="hero-inner-frame">
+          <svg class="corner-ornament corner-tl"><use href="#corner-flourish"></use></svg>
+          <svg class="corner-ornament corner-tr"><use href="#corner-flourish"></use></svg>
+          <svg class="corner-ornament corner-bl"><use href="#corner-flourish"></use></svg>
+          <svg class="corner-ornament corner-br"><use href="#corner-flourish"></use></svg>
 
-      <div class="hero-showcase">
-        <span class="showcase-tag">500ml Brown Glass</span>
-        <div id="heroBottleMount" style="display:flex; justify-content:center; padding: 12px 0;"></div>
-        <div class="showcase-caption">
-          <div>
-            <div class="title">Fiery Ginger Concentrate (500ml)</div>
-            <div class="meta">Brown Glass Bottle &bull; Raw ACV &bull; Honey &bull; Chilli</div>
+          <div class="hero-grid">
+            <div>
+              <div class="flourish-eyebrow">Est. 2026 &bull; emberNroot.co.uk</div>
+              <h1>The 6 PM ritual, <em>unapologetically</em> fiery.</h1>
+              <p class="hero-copy">
+                Crafted with raw apple cider vinegar, wild blossom honey, cold-pressed ginger juice, and slow chilli warmth.
+                Available across the UK in <strong>500ml brown glass bottles</strong>, <strong>330ml ready-to-drink cans &amp; bottles</strong> with sparkling water, and <strong>SodaStream concentrate</strong>.
+              </p>
+              <div class="hero-ctas">
+                <a href="#shop" class="btn btn-primary">Shop the 5 Products</a>
+                <a href="#label" class="btn btn-outline-cream">Inspect Full-Bleed Label</a>
+              </div>
+
+              <div class="hero-spec-ribbon">
+                <span>0.0% ALC/VOL</span>
+                <span>&bull;</span>
+                <span>500ML e &bull; 20 SERVES</span>
+                <span>&bull;</span>
+                <span>330ML RTD &amp; SODASTREAM</span>
+              </div>
+            </div>
+
+            <!-- Full-Bleed Ornamental Label Card -->
+            <div class="full-label-card" aria-label="Ember and Root Fiery Ginger Ornamental Label">
+              <div class="full-label-card-inner">
+                <svg class="corner-ornament corner-tl"><use href="#corner-flourish"></use></svg>
+                <svg class="corner-ornament corner-tr"><use href="#corner-flourish"></use></svg>
+                <svg class="corner-ornament corner-bl"><use href="#corner-flourish"></use></svg>
+                <svg class="corner-ornament corner-br"><use href="#corner-flourish"></use></svg>
+
+                <div class="fl-est">&#10087; EST. 2026 &#10087;</div>
+                <div class="fl-title">EMBER &amp; ROOT</div>
+                <div class="fl-sub">&#10087; BOTANICAL APERITIF &#10087;</div>
+
+                <div class="fl-emblem">
+                  <svg width="118" height="118" style="color: var(--cream-bright);">
+                    <use href="#emblem-woodcut"></use>
+                  </svg>
+                </div>
+
+                <div class="fl-variant">&#10087; FIERY GINGER &#10087;</div>
+                <div class="fl-botanicals">Raw Apple Cider Vinegar &bull; Blossom Honey &bull; Chilli Heat</div>
+                <div class="fl-conc">NON-ALCOHOLIC CONCENTRATE</div>
+                <div class="fl-bottom-bar">0.0% ALC/VOL &nbsp;|&nbsp; 500ml e &nbsp;|&nbsp; 20 SERVES</div>
+
+                <div style="margin-top: 14px;">
+                  <button class="btn btn-primary btn-sm" type="button" onclick="addToCart('er-500-glass')">
+                    Add 500ml Brown Bottle &mdash; &pound;22.00
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <button class="btn btn-primary btn-sm" type="button" onclick="addToCart('er-500-glass')">
-            Add &mdash; &pound;22.00
-          </button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Formats & Interactive Serve Guide -->
   <section class="band-parchment" id="story">
     <div class="container">
-      <div class="eyebrow">Three Ways to Enjoy</div>
+      <div class="flourish-eyebrow">Three Formats &bull; One Botanical Recipe</div>
       <h2 class="section-title">Built for home bars, on-the-go pours, and fresh carbonation.</h2>
       <p class="section-lead">
         Whether pouring from a 500ml brown glass bottle, cracking a chilled 330ml sparkling ready-to-drink can or bottle,
-        or dosing straight into freshly carbonated SodaStream water—every serve keeps the sharp botanical bite.
+        or dosing straight into freshly carbonated SodaStream water—every serve keeps the crisp botanical bite.
       </p>
 
       <div class="story-grid">
         <div class="story-pillars">
-          <div class="pillar-card">
-            <div class="pillar-top">
-              <h3>500ml Brown Glass Bottle</h3>
-              <span class="pillar-pct">20 Serves</span>
+          <div class="label-frame-light pillar-card">
+            <div class="label-frame-light-inner">
+              <div class="pillar-top">
+                <h3>500ml Brown Glass Bottle</h3>
+                <span class="pillar-pct">20 Serves</span>
+              </div>
+              <p>Apothecary concentrate wrapped in our full-bleed dark umber &amp; cream ornamental label. Measure 25ml over ice and top with 150ml sparkling water or tonic.</p>
             </div>
-            <p>Classic apothecary concentrate in dark brown glass. Measure 25ml over ice and top with 150ml sparkling water or tonic.</p>
           </div>
-          <div class="pillar-card">
-            <div class="pillar-top">
-              <h3>330ml Ready-to-Drink Can &amp; Bottle</h3>
-              <span class="pillar-pct">Sparkling Mixed</span>
+
+          <div class="label-frame-light pillar-card">
+            <div class="label-frame-light-inner">
+              <div class="pillar-top">
+                <h3>330ml Ready-to-Drink Can &amp; Bottle</h3>
+                <span class="pillar-pct">Sparkling Mixed</span>
+              </div>
+              <p>Pre-mixed with crisp sparkling water for instant enjoyment—chilled straight from the fridge, on picnics, or at the bar.</p>
             </div>
-            <p>Pre-mixed with crisp sparkling water for instant enjoyment—chilled straight from the fridge, on picnics, or at the bar.</p>
           </div>
-          <div class="pillar-card">
-            <div class="pillar-top">
-              <h3>SodaStream Concentrate</h3>
-              <span class="pillar-pct">Carbonator Ready</span>
+
+          <div class="label-frame-light pillar-card">
+            <div class="label-frame-light-inner">
+              <div class="pillar-top">
+                <h3>SodaStream Concentrate</h3>
+                <span class="pillar-pct">Carbonator Ready</span>
+              </div>
+              <p>Formulated to blend cleanly with freshly fizzed SodaStream water without excessive foam-over when poured gently after carbonating.</p>
             </div>
-            <p>Formulated to blend cleanly with freshly fizzed SodaStream water without excessive foam-over when added gently after carbonating.</p>
           </div>
         </div>
 
-        <div class="ritual-box">
-          <div class="eyebrow" style="margin-bottom: 8px;">Interactive Format &amp; Serve Guide</div>
-          <h3 style="font-size: 1.85rem; margin-bottom: 12px;">How to Prepare Each Format</h3>
+        <div class="label-frame-dark">
+          <div class="label-frame-dark-inner">
+            <div class="flourish-eyebrow" style="margin-bottom: 8px;">Interactive Format &amp; Serve Guide</div>
+            <h3 style="font-size: 1.85rem; margin-bottom: 12px; color: var(--cream-bright);">How to Prepare Each Format</h3>
 
-          <div class="ritual-tabs" role="tablist">
-            <button class="ritual-tab active" id="tabGlass" type="button" onclick="setServeMode('glass')">
-              500ml Bottle
-            </button>
-            <button class="ritual-tab" id="tabRtd" type="button" onclick="setServeMode('rtd')">
-              330ml RTD
-            </button>
-            <button class="ritual-tab" id="tabSoda" type="button" onclick="setServeMode('soda')">
-              SodaStream
-            </button>
-          </div>
-
-          <div id="serveDescription" style="font-size: 0.92rem; color: var(--ink-light-muted);"></div>
-          <ul class="recipe-steps" id="serveSteps"></ul>
-
-          <div class="calc-bar">
-            <div>
-              <label for="guestSlider">Batch calculator: <strong id="guestCountText" style="color:#FFFDF9;">4</strong> serves</label><br />
-              <input id="guestSlider" type="range" min="1" max="12" value="4" oninput="updateServeCalc()" />
+            <div class="ritual-tabs" role="tablist">
+              <button class="ritual-tab active" id="tabGlass" type="button" onclick="setServeMode('glass')">
+                500ml Bottle
+              </button>
+              <button class="ritual-tab" id="tabRtd" type="button" onclick="setServeMode('rtd')">
+                330ml RTD
+              </button>
+              <button class="ritual-tab" id="tabSoda" type="button" onclick="setServeMode('soda')">
+                SodaStream
+              </button>
             </div>
-            <div class="calc-readout" id="serveCalcReadout">100ml Concentrate + 600ml Sparkling Water</div>
+
+            <div id="serveDescription" style="font-size: 0.92rem; color: var(--cream-muted);"></div>
+            <ul class="recipe-steps" id="serveSteps"></ul>
+
+            <div class="calc-bar">
+              <div>
+                <label for="guestSlider">Batch calculator: <strong id="guestCountText" style="color:var(--cream-bright);">4</strong> serves</label><br />
+                <input id="guestSlider" type="range" min="1" max="12" value="4" oninput="updateServeCalc()" />
+              </div>
+              <div class="calc-readout" id="serveCalcReadout">100ml Concentrate + 600ml Sparkling Water</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band-charcoal" id="shop">
+  <!-- Shop Section (5 Store Products) -->
+  <section class="band-umber" id="shop">
     <div class="container">
       <div class="products-header">
         <div>
-          <div class="eyebrow">emberandroot.store &bull; 5 Store Products</div>
-          <h2 class="section-title">Shop Ember &amp; Root</h2>
+          <div class="flourish-eyebrow">embernroot.co.uk &bull; 5 Store Products</div>
+          <h2 class="section-title" style="color: var(--cream-bright);">Shop Ember &amp; Root</h2>
           <p class="section-lead">
             Featuring our 500ml brown glass bottle, 330ml ready-to-drink can and bottle (mixed with sparkling water), and SodaStream concentrate.
           </p>
         </div>
-        <button class="btn btn-outline-light" type="button" onclick="openCartDrawer()">
+        <button class="btn btn-outline-cream" type="button" onclick="openCartDrawer()">
           View Bag (<span id="shopBagCount">0</span>)
         </button>
       </div>
@@ -785,151 +852,155 @@
     </div>
   </section>
 
+  <!-- Full-Bleed Ornamental Label & Nutritional Spec Section -->
   <section class="band-parchment" id="label">
     <div class="container">
-      <div class="eyebrow">Transparent-Border Label Design</div>
-      <h2 class="section-title">Ember &amp; Root Label (Transparent Borders)</h2>
+      <div class="flourish-eyebrow">Full-Bleed Ornamental Label Edition</div>
+      <h2 class="section-title">Ember &amp; Root Apothecary Label</h2>
       <p class="section-lead">
-        Designed with transparent outer borders so the typography, woodcut ginger &amp; chilli emblem, and botanical specs float cleanly over the bottle or can surface.
+        Our full-bleed warm umber label with double-line cream hairline borders, corner scrollwork, and engraved ginger &amp; chilli botanical emblem.
       </p>
 
       <div class="label-preview-grid">
-        <div class="transparent-label-stage" aria-label="Transparent Border Label Preview">
-          <div class="label-stage-caption">Transparent Border Artwork (Checkered = Alpha / Transparent)</div>
-          <div class="label-sheet-transparent">
-            <div class="label-front-head">
-              <div class="label-est">Est. 2026</div>
-              <div class="label-brand-lg">EMBER &amp; ROOT</div>
-              <div class="label-sub-lg">&mdash; Botanical Aperitif &mdash;</div>
-            </div>
+        <div class="full-label-card" aria-label="Full-Bleed Ornamental Label Artwork Preview">
+          <div class="full-label-card-inner">
+            <svg class="corner-ornament corner-tl"><use href="#corner-flourish"></use></svg>
+            <svg class="corner-ornament corner-tr"><use href="#corner-flourish"></use></svg>
+            <svg class="corner-ornament corner-bl"><use href="#corner-flourish"></use></svg>
+            <svg class="corner-ornament corner-br"><use href="#corner-flourish"></use></svg>
 
-            <div class="label-emblem-wrap">
-              <svg width="112" height="112" style="color: var(--ink-dark);">
+            <div class="fl-est">&#10087; EST. 2026 &#10087;</div>
+            <div class="fl-title">EMBER &amp; ROOT</div>
+            <div class="fl-sub">&#10087; BOTANICAL APERITIF &#10087;</div>
+
+            <div class="fl-emblem">
+              <svg width="132" height="132" style="color: var(--cream-bright);">
                 <use href="#emblem-woodcut"></use>
               </svg>
             </div>
 
-            <div class="label-flavor-line">
-              <strong>FIERY GINGER</strong>
-              <span>Raw Apple Cider Vinegar &bull; Blossom Honey &bull; Chilli Heat</span>
-              <div class="label-spec-strip">
-                <span>0.0% Alc/Vol</span>
-                <span>&bull;</span>
-                <span>500ml Brown Glass</span>
-                <span>&bull;</span>
-                <span>330ml RTD</span>
-                <span>&bull;</span>
-                <span>SodaStream</span>
-              </div>
-            </div>
+            <div class="fl-variant">&#10087; FIERY GINGER &#10087;</div>
+            <div class="fl-botanicals">Raw Apple Cider Vinegar &bull; Blossom Honey &bull; Chilli Heat</div>
+            <div class="fl-conc">NON-ALCOHOLIC CONCENTRATE</div>
+            <div class="fl-bottom-bar">0.0% ALC/VOL &nbsp;|&nbsp; 500ml e &nbsp;|&nbsp; 20 SERVES</div>
           </div>
         </div>
 
         <div class="spec-cards">
-          <div class="spec-card">
-            <h4>Back Label Copy &amp; Format Guidance</h4>
-            <p>
-              <strong>The Ritual, Reimagined.</strong> Born from traditional botanical switchels, Ember &amp; Root delivers sharp botanical bite and honeyed warmth at 0.0% ALC/VOL.
-            </p>
-            <ul>
-              <li><strong>500ml Brown Glass &amp; SodaStream Concentrate:</strong> Shake gently. Mix 25ml concentrate with 150ml sparkling or SodaStream-carbonated water over ice.</li>
-              <li><strong>330ml Ready-to-Drink Can &amp; Bottle:</strong> Ready mixed with sparkling water. Chill well, gently invert, and serve cold.</li>
-              <li><strong>Ingredients:</strong> Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root Extract, Chilli Extract (plus sparkling water in 330ml RTD).</li>
-            </ul>
+          <div class="label-frame-light spec-card">
+            <div class="label-frame-light-inner">
+              <h4>Back Label Copy &amp; Format Guidance</h4>
+              <p>
+                <strong>The Ritual, Reimagined.</strong> Born from traditional botanical switchels, Ember &amp; Root delivers sharp botanical bite and honeyed warmth at 0.0% ALC/VOL.
+              </p>
+              <ul>
+                <li><strong>500ml Brown Glass &amp; SodaStream Concentrate:</strong> Shake gently. Mix 25ml concentrate with 150ml sparkling or SodaStream-carbonated water over ice.</li>
+                <li><strong>330ml Ready-to-Drink Can &amp; Bottle:</strong> Ready mixed with sparkling water. Chill well, gently invert, and serve cold.</li>
+                <li><strong>Ingredients:</strong> Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root Extract, Chilli Extract (plus sparkling water in 330ml RTD).</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="spec-card">
-            <h4>Nutritional Information (Diluted 1:6 / RTD Serve, per 100ml)</h4>
-            <table class="nutri-table">
-              <thead>
-                <tr><th>Nutrient</th><th>Per 100ml</th><th>Per 175ml Serve</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Energy</td><td>80 kJ / 19 kcal</td><td>140 kJ / 33 kcal</td></tr>
-                <tr><td>Fat (of which saturates)</td><td>0.0g (0.0g)</td><td>0.0g (0.0g)</td></tr>
-                <tr><td>Carbohydrate (of which sugars)</td><td>4.3g (4.1g)</td><td>7.5g (7.2g)</td></tr>
-                <tr><td>Protein / Salt</td><td>0.1g / &lt;0.01g</td><td>0.2g / &lt;0.01g</td></tr>
-              </tbody>
-            </table>
+          <div class="label-frame-light spec-card">
+            <div class="label-frame-light-inner">
+              <h4>Nutritional Information (Diluted 1:6 / RTD Serve, per 100ml)</h4>
+              <table class="nutri-table">
+                <thead>
+                  <tr><th>Nutrient</th><th>Per 100ml</th><th>Per 175ml Serve</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Energy</td><td>80 kJ / 19 kcal</td><td>140 kJ / 33 kcal</td></tr>
+                  <tr><td>Fat (of which saturates)</td><td>0.0g (0.0g)</td><td>0.0g (0.0g)</td></tr>
+                  <tr><td>Carbohydrate (of which sugars)</td><td>4.3g (4.1g)</td><td>7.5g (7.2g)</td></tr>
+                  <tr><td>Protein / Salt</td><td>0.1g / &lt;0.01g</td><td>0.2g / &lt;0.01g</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band-charcoal" id="contact">
+  <!-- Contact & Trade Section -->
+  <section class="band-umber" id="contact">
     <div class="container">
-      <div class="eyebrow">emberandroot.store &bull; Direct Enquiries &amp; Wholesale</div>
-      <h2 class="section-title">Contact Ember &amp; Root</h2>
+      <div class="flourish-eyebrow">embernroot.co.uk &bull; UK Enquiries &amp; Wholesale</div>
+      <h2 class="section-title" style="color: var(--cream-bright);">Contact Ember &amp; Root</h2>
       <p class="section-lead">
-        Reach out for order support, 330ml RTD &amp; 500ml bottle stockist enquiries, or SodaStream concentrate distribution.
+        Reach out for UK order support, 330ml RTD &amp; 500ml bottle stockist enquiries, or SodaStream concentrate distribution.
       </p>
 
       <div class="contact-grid">
-        <div class="contact-info-card">
-          <div class="contact-item">
-            <h4>Store &amp; Order Support</h4>
-            <p><strong>Email:</strong> orders@emberandroot.store<br /><strong>Hours:</strong> Mon&ndash;Fri, 09:00 &ndash; 17:30</p>
-          </div>
-          <div class="contact-item">
-            <h4>Trade, Hospitality &amp; SodaStream Stockists</h4>
-            <p><strong>Email:</strong> trade@emberandroot.store<br />Available in 500ml brown glass, 330ml RTD cans &amp; bottles, and SodaStream concentrate.</p>
-          </div>
-          <div class="contact-item">
-            <h4>Storefront &amp; Social</h4>
-            <p><strong>Web:</strong> emberandroot.store<br /><strong>Handle:</strong> @emberandroot</p>
+        <div class="label-frame-dark">
+          <div class="label-frame-dark-inner">
+            <div class="contact-item">
+              <h4>Store &amp; Order Support</h4>
+              <p><strong>Email:</strong> orders@embernroot.co.uk<br /><strong>Hours:</strong> Mon&ndash;Fri, 09:00 &ndash; 17:30 GMT</p>
+            </div>
+            <div class="contact-item">
+              <h4>Trade, Hospitality &amp; SodaStream Stockists</h4>
+              <p><strong>Email:</strong> trade@embernroot.co.uk<br />Available in 500ml brown glass, 330ml RTD cans &amp; bottles, and SodaStream concentrate.</p>
+            </div>
+            <div class="contact-item">
+              <h4>Official UK Storefront</h4>
+              <p><strong>Web:</strong> https://embernroot.co.uk<br /><strong>Handle:</strong> @embernroot</p>
+            </div>
           </div>
         </div>
 
-        <form class="form-card" id="contactForm" onsubmit="handleContactSubmit(event)">
-          <h3 style="font-size: 1.65rem; margin-bottom: 14px;">Send a Message</h3>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="cName">Your Name *</label>
-              <input class="form-control" id="cName" type="text" required placeholder="Alex Morgan" />
+        <form class="label-frame-dark" id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="label-frame-dark-inner">
+            <h3 style="font-size: 1.65rem; margin-bottom: 14px; color: var(--cream-bright);">Send a Message</h3>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cName">Your Name *</label>
+                <input class="form-control" id="cName" type="text" required placeholder="Alex Morgan" />
+              </div>
+              <div class="form-group">
+                <label for="cEmail">Email Address *</label>
+                <input class="form-control" id="cEmail" type="email" required placeholder="alex@embernroot.co.uk" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cTopic">Enquiry Type</label>
+                <select class="form-control" id="cTopic">
+                  <option value="Order Support">Order Support</option>
+                  <option value="500ml & 330ml Trade">500ml &amp; 330ml Trade</option>
+                  <option value="SodaStream Concentrate">SodaStream Concentrate</option>
+                  <option value="General Question">General Question</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cOrderRef">Order Reference (Optional)</label>
+                <input class="form-control" id="cOrderRef" type="text" placeholder="e.g. ER-2026-1042" />
+              </div>
             </div>
             <div class="form-group">
-              <label for="cEmail">Email Address *</label>
-              <input class="form-control" id="cEmail" type="email" required placeholder="alex@emberandroot.store" />
+              <label for="cMessage">Message *</label>
+              <textarea class="form-control" id="cMessage" required placeholder="How can we help with your order or UK trade enquiry?"></textarea>
             </div>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <div id="contactFeedback" style="margin-top: 12px; font-size: 0.88rem; color: var(--copper-light);"></div>
           </div>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="cTopic">Enquiry Type</label>
-              <select class="form-control" id="cTopic">
-                <option value="Order Support">Order Support</option>
-                <option value="500ml & 330ml Trade">500ml &amp; 330ml Trade</option>
-                <option value="SodaStream Concentrate">SodaStream Concentrate</option>
-                <option value="General Question">General Question</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="cOrderRef">Order Reference (Optional)</label>
-              <input class="form-control" id="cOrderRef" type="text" placeholder="e.g. ER-2026-1042" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="cMessage">Message *</label>
-            <textarea class="form-control" id="cMessage" required placeholder="How can we help with your order or product enquiry?"></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit">Send Message</button>
-          <div id="contactFeedback" style="margin-top: 12px; font-size: 0.88rem; color: var(--copper-light);"></div>
         </form>
       </div>
     </div>
   </section>
 
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="brand-mark" style="margin-bottom: 12px;">
-            <svg width="36" height="36" style="color: var(--copper-light);">
+            <svg width="36" height="36" style="color: var(--cream);">
               <use href="#emblem-woodcut"></use>
             </svg>
             <span class="brand-wordmark">
               <span class="name">EMBER &amp; ROOT</span>
-              <span class="sub">emberandroot.store &bull; 0.0%</span>
+              <span class="sub">embernroot.co.uk &bull; 0.0%</span>
             </span>
           </div>
           <p style="font-size: 0.86rem; max-width: 300px;">
@@ -941,7 +1012,7 @@
           <ul>
             <li><a href="#story">Formats &amp; Serve</a></li>
             <li><a href="#shop">Shop (5 Products)</a></li>
-            <li><a href="#label">Transparent Label</a></li>
+            <li><a href="#label">Ornamental Label</a></li>
             <li><a href="#contact">Contact &amp; Trade</a></li>
           </ul>
         </div>
@@ -960,18 +1031,19 @@
           <ul>
             <li><a href="javascript:void(0)" onclick="openCartDrawer()">Shopping Bag</a></li>
             <li><a href="javascript:void(0)" onclick="openOrdersModal()">Order History &amp; Receipts</a></li>
-            <li><span>Free shipping over &pound;45</span></li>
+            <li><span>Free UK shipping over &pound;45</span></li>
             <li><span>Promo code: RITUAL10</span></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Ember &amp; Root Drinks Ltd. All rights reserved.</span>
-        <span>emberandroot.store &bull; Transparent-Border Label Edition</span>
+        <span>embernroot.co.uk &bull; Full-Bleed Ornamental Apothecary Label Edition</span>
       </div>
     </div>
   </footer>
 
+  <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="cartBackdrop" onclick="handleBackdropClick(event, 'cartBackdrop')">
     <aside class="cart-drawer" role="dialog" aria-label="Shopping Bag">
       <div class="drawer-head">
@@ -979,18 +1051,18 @@
         <button class="close-x" type="button" onclick="closeCartDrawer()" aria-label="Close bag">&times;</button>
       </div>
       <div class="shipping-meter">
-        <div id="shippingMeterText">Add &pound;45.00 more for free shipping</div>
+        <div id="shippingMeterText">Add &pound;45.00 more for free UK shipping</div>
         <div class="meter-track"><div class="meter-fill" id="shippingMeterFill"></div></div>
       </div>
       <div class="drawer-body" id="cartItemsContainer"></div>
       <div class="drawer-foot">
         <div class="promo-row">
           <input class="form-control" id="promoInput" type="text" placeholder="Promo code (try RITUAL10)" style="padding:8px 10px; font-size:0.84rem;" />
-          <button class="btn btn-outline-light btn-sm" type="button" onclick="applyPromoCode()">Apply</button>
+          <button class="btn btn-outline-cream btn-sm" type="button" onclick="applyPromoCode()">Apply</button>
         </div>
         <div id="promoMsg" style="font-size:0.78rem; color:var(--copper-light);"></div>
         <div class="summary-line"><span>Subtotal</span><span id="cartSubtotal">&pound;0.00</span></div>
-        <div class="summary-line" id="discountRow" style="display:none; color:#77D39C;">
+        <div class="summary-line" id="discountRow" style="display:none; color:#9BE3B4;">
           <span>Discount (<span id="appliedCodeLabel"></span>)</span><span id="cartDiscount">-&pound;0.00</span>
         </div>
         <div class="summary-line"><span>Shipping</span><span id="cartShipping">&pound;4.95</span></div>
@@ -1002,6 +1074,7 @@
     </aside>
   </div>
 
+  <!-- Product Label & Spec Modal -->
   <div class="modal-backdrop" id="labelModalBackdrop" onclick="handleBackdropClick(event, 'labelModalBackdrop')">
     <div class="modal-dialog" role="dialog" aria-label="Product Label and Specifications">
       <div class="modal-head">
@@ -1012,6 +1085,7 @@
     </div>
   </div>
 
+  <!-- Checkout Modal -->
   <div class="modal-backdrop" id="checkoutModalBackdrop" onclick="handleBackdropClick(event, 'checkoutModalBackdrop')">
     <div class="modal-dialog" role="dialog" aria-label="Complete Your Order">
       <div class="modal-head">
@@ -1026,11 +1100,11 @@
           </div>
           <div class="form-group">
             <label for="oEmail">Email for Receipt *</label>
-            <input class="form-control" id="oEmail" type="email" required placeholder="orders@emberandroot.store" />
+            <input class="form-control" id="oEmail" type="email" required placeholder="orders@embernroot.co.uk" />
           </div>
         </div>
         <div class="form-group">
-          <label for="oAddress">Delivery Street Address *</label>
+          <label for="oAddress">UK Delivery Street Address *</label>
           <input class="form-control" id="oAddress" type="text" required placeholder="14 Apothecary Lane" />
         </div>
         <div class="form-row-2">
@@ -1039,7 +1113,7 @@
             <input class="form-control" id="oCity" type="text" required placeholder="Warrington" />
           </div>
           <div class="form-group">
-            <label for="oPostcode">Postcode / Postal Code *</label>
+            <label for="oPostcode">UK Postcode *</label>
             <input class="form-control" id="oPostcode" type="text" required placeholder="WA4 4GU" />
           </div>
         </div>
@@ -1047,8 +1121,8 @@
           <div class="form-group">
             <label for="oDeliveryMethod">Delivery Method</label>
             <select class="form-control" id="oDeliveryMethod" onchange="updateOrderSummaryPreview()">
-              <option value="Standard Tracked (2-3 Days)">Standard Tracked (2&ndash;3 Days)</option>
-              <option value="Next Day Courier">Next Day Courier (+&pound;3.00)</option>
+              <option value="Royal Mail Tracked 48 (2-3 Days)">Royal Mail Tracked 48 (2&ndash;3 Days)</option>
+              <option value="Next Day UK Courier">Next Day UK Courier (+&pound;3.00)</option>
             </select>
           </div>
           <div class="form-group">
@@ -1065,16 +1139,17 @@
           <input class="form-control" id="oNotes" type="text" placeholder="Leave in porch / Gift message..." />
         </div>
 
-        <div id="checkoutSummaryBox" style="background:#15110E; border:1px solid var(--border-dark); border-radius:var(--radius-md); padding:14px; margin-bottom:16px; font-size:0.88rem;"></div>
+        <div id="checkoutSummaryBox" style="background:var(--bg-umber-deep); border:1px solid var(--gold-line); padding:14px; margin-bottom:16px; font-size:0.88rem;"></div>
 
         <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-          <button class="btn btn-outline-light" type="button" onclick="closeModal('checkoutModalBackdrop')">Cancel</button>
+          <button class="btn btn-outline-cream" type="button" onclick="closeModal('checkoutModalBackdrop')">Cancel</button>
           <button class="btn btn-primary" type="submit">Place Order Now</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- Receipt Modal -->
   <div class="modal-backdrop" id="receiptModalBackdrop" onclick="handleBackdropClick(event, 'receiptModalBackdrop')">
     <div class="modal-dialog" role="dialog" aria-label="Order Confirmation Receipt">
       <div class="modal-head">
@@ -1085,6 +1160,7 @@
     </div>
   </div>
 
+  <!-- Orders History Modal -->
   <div class="modal-backdrop" id="ordersModalBackdrop" onclick="handleBackdropClick(event, 'ordersModalBackdrop')">
     <div class="modal-dialog" role="dialog" aria-label="Order History">
       <div class="modal-head">
@@ -1104,13 +1180,12 @@
         sku: 'ER-500-BG',
         badge: '500ml Brown Glass',
         name: 'Fiery Ginger 500ml Brown Bottle',
-        subtitle: '500ml Brown Glass Bottle • Transparent-Border Label',
-        description: 'Our signature botanical concentrate in a 500ml brown glass bottle. Cold-pressed ginger, raw apple cider vinegar, blossom honey, and chilli heat.',
-        volume: '500ml (20 Serves)',
-        abv: '0.0% ABV',
+        subtitle: '500ml Brown Glass Bottle • Full-Bleed Ornamental Label',
+        description: 'Our signature botanical concentrate in a 500ml brown glass bottle wrapped in our full-bleed warm umber & cream apothecary label.',
+        volume: '500ml e (20 Serves)',
+        abv: '0.0% ALC/VOL',
         price: 22.00,
         visualType: 'glass500',
-        accent: '#C86D3B',
         ingredients: 'Raw Apple Cider Vinegar (45%), Blossom Honey (28%), Cold-Pressed Ginger Juice (24%), Ginger Root Extract, Chilli Extract.'
       },
       {
@@ -1119,12 +1194,11 @@
         badge: '330ml RTD Can',
         name: 'Fiery Ginger 330ml Sparkling Can',
         subtitle: '330ml Ready-to-Drink Can • Mixed with Sparkling Water',
-        description: 'Ready-to-drink botanical spritz pre-mixed with crisp sparkling water in a chilled 330ml can—ready to crack open anytime.',
+        description: 'Ready-to-drink botanical spritz pre-mixed with crisp sparkling water in a 330ml matte umber & cream ornamental can.',
         volume: '330ml Ready-to-Drink',
-        abv: '0.0% ABV',
+        abv: '0.0% ALC/VOL',
         price: 3.80,
         visualType: 'can330',
-        accent: '#D9822B',
         ingredients: 'Sparkling Water, Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root & Chilli Extracts.'
       },
       {
@@ -1133,12 +1207,11 @@
         badge: '330ml RTD Bottle',
         name: 'Fiery Ginger 330ml Sparkling Bottle',
         subtitle: '330ml Ready-to-Drink Bottle • Mixed with Sparkling Water',
-        description: 'Single-serve ready-to-drink botanical aperitif mixed with sparkling water in a 330ml bottle—ideal for table service or evening unwinding.',
+        description: 'Single-serve ready-to-drink botanical aperitif mixed with sparkling water in a 330ml brown glass bottle.',
         volume: '330ml Ready-to-Drink',
-        abv: '0.0% ABV',
+        abv: '0.0% ALC/VOL',
         price: 4.20,
         visualType: 'bottle330',
-        accent: '#C86D3B',
         ingredients: 'Sparkling Water, Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root & Chilli Extracts.'
       },
       {
@@ -1149,10 +1222,9 @@
         subtitle: '500ml Concentrate Bottle • Tailored for SodaStream',
         description: 'High-impact botanical concentrate crafted for SodaStream carbonators—pour over freshly fizzed sparkling water for crisp, fiery bubbles.',
         volume: '500ml Concentrate',
-        abv: '0.0% ABV',
+        abv: '0.0% ALC/VOL',
         price: 21.00,
         visualType: 'sodastream',
-        accent: '#E08A56',
         ingredients: 'Concentrated Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root & Chilli Extracts.'
       },
       {
@@ -1161,20 +1233,19 @@
         badge: 'Bundle • All Formats',
         name: 'Complete 3-Format Aperitif Pack',
         subtitle: '500ml Brown Glass + 330ml RTD Can & Bottle + SodaStream',
-        description: 'Experience all formats from emberandroot.store: 1× 500ml brown glass bottle, 2× 330ml RTD cans, 2× 330ml RTD bottles, and 1× SodaStream concentrate.',
+        description: 'Experience all formats from embernroot.co.uk: 1× 500ml brown glass bottle, 2× 330ml RTD cans, 2× 330ml RTD bottles, and 1× SodaStream concentrate.',
         volume: 'Multi-Format Bundle',
-        abv: '0.0% ABV',
+        abv: '0.0% ALC/VOL',
         price: 54.00,
         visualType: 'bundle',
-        accent: '#B55728',
         ingredients: '1× 500ml Brown Glass, 2× 330ml RTD Cans, 2× 330ml RTD Bottles, 1× SodaStream Concentrate (0.0% ALC/VOL).'
       }
     ];
 
     const STORAGE_KEYS = {
-      cart: 'ember_root_store_cart_v1',
-      orders: 'ember_root_store_orders_v1',
-      promo: 'ember_root_store_promo_v1'
+      cart: 'embernroot_uk_cart_v1',
+      orders: 'embernroot_uk_orders_v1',
+      promo: 'embernroot_uk_promo_v1'
     };
 
     let state = {
@@ -1205,71 +1276,77 @@
       return '£' + Number(amount).toFixed(2);
     }
 
-    function renderProductVisualSVG(product, height = 165) {
+    function renderProductVisualSVG(product, height = 168) {
       if (product.visualType === 'can330') {
         return `
-          <svg width="92" height="${height}" viewBox="0 0 92 164" aria-hidden="true">
-            <rect x="20" y="18" width="52" height="128" rx="10" fill="#4A220B" stroke="#C86D3B" stroke-width="1.6" />
-            <rect x="22" y="18" width="48" height="8" rx="4" fill="#2A1A12" />
-            <rect x="22" y="138" width="48" height="8" rx="4" fill="#2A1A12" />
-            <text x="46" y="54" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.2" fill="#E08A56">330ML RTD</text>
-            <text x="46" y="72" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" font-weight="700" fill="#F7F2EA">EMBER &amp;</text>
-            <text x="46" y="85" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" font-weight="700" fill="#F7F2EA">ROOT</text>
-            <line x1="28" y1="93" x2="64" y2="93" stroke="#E08A56" stroke-width="0.9" />
-            <text x="46" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.2" fill="#F5EFE6">SPARKLING MIX</text>
-            <text x="46" y="120" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6" font-weight="700" fill="#E08A56">0.0% ALC/VOL</text>
+          <svg width="96" height="${height}" viewBox="0 0 96 164" aria-hidden="true">
+            <rect x="20" y="16" width="56" height="132" rx="9" fill="#2E190E" stroke="#F3E5CE" stroke-width="1.5" />
+            <rect x="24" y="22" width="48" height="120" rx="5" fill="none" stroke="#F3E5CE" stroke-width="0.7" opacity="0.65" />
+            <text x="48" y="44" text-anchor="middle" font-family="Cinzel, serif" font-size="4.8" letter-spacing="1.2" fill="#F3E5CE">EST. 2026</text>
+            <text x="48" y="62" text-anchor="middle" font-family="Cinzel, serif" font-size="9.5" font-weight="700" fill="#FDF7EC">EMBER &amp;</text>
+            <text x="48" y="74" text-anchor="middle" font-family="Cinzel, serif" font-size="9.5" font-weight="700" fill="#FDF7EC">ROOT</text>
+            <ellipse cx="48" cy="92" rx="9" ry="11" fill="none" stroke="#F3E5CE" stroke-width="0.9" />
+            <text x="48" y="116" text-anchor="middle" font-family="Cinzel, serif" font-size="6.2" font-weight="700" fill="#FDF7EC">FIERY GINGER</text>
+            <text x="48" y="127" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4.8" fill="#D2C0A4">330ML SPARKLING RTD</text>
+            <text x="48" y="137" text-anchor="middle" font-family="Cinzel, serif" font-size="5" font-weight="700" fill="#F3E5CE">0.0% ALC/VOL</text>
           </svg>`;
       }
 
       if (product.visualType === 'bottle330') {
         return `
-          <svg width="92" height="${height}" viewBox="0 0 92 164" aria-hidden="true">
-            <rect x="37" y="6" width="18" height="12" rx="2" fill="#1A1513" stroke="#7A6356" stroke-width="1.2" />
-            <path d="M39 18 L39 42 L26 56 L26 144 Q26 151 33 151 L59 151 Q66 151 66 144 L66 56 L53 42 L53 18 Z" fill="#4A220B" stroke="#C86D3B" stroke-width="1.5" />
-            <text x="46" y="78" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="10" font-weight="700" fill="#F7F2EA">EMBER</text>
-            <text x="46" y="90" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="9" font-weight="700" fill="#E08A56">&amp; ROOT</text>
-            <text x="46" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.5" font-weight="700" fill="#F5EFE6">330ML RTD</text>
-            <text x="46" y="121" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4.8" fill="#C4B8A8">SPARKLING</text>
-            <text x="46" y="135" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.5" font-weight="700" fill="#E08A56">0.0% VOL</text>
+          <svg width="96" height="${height}" viewBox="0 0 96 164" aria-hidden="true">
+            <rect x="39" y="6" width="18" height="12" rx="2" fill="#1B0F08" stroke="#F3E5CE" stroke-width="1.1" />
+            <path d="M41 18 L41 42 L26 56 L26 144 Q26 151 33 151 L63 151 Q70 151 70 144 L70 56 L55 42 L55 18 Z" fill="#2E190E" stroke="#F3E5CE" stroke-width="1.4" />
+            <rect x="30" y="62" width="36" height="82" fill="none" stroke="#F3E5CE" stroke-width="0.7" opacity="0.7" />
+            <text x="48" y="78" text-anchor="middle" font-family="Cinzel, serif" font-size="8.5" font-weight="700" fill="#FDF7EC">EMBER</text>
+            <text x="48" y="89" text-anchor="middle" font-family="Cinzel, serif" font-size="8.5" font-weight="700" fill="#FDF7EC">&amp; ROOT</text>
+            <text x="48" y="108" text-anchor="middle" font-family="Cinzel, serif" font-size="5.6" font-weight="700" fill="#F3E5CE">FIERY GINGER</text>
+            <text x="48" y="120" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4.8" fill="#D2C0A4">330ML RTD</text>
+            <text x="48" y="135" text-anchor="middle" font-family="Cinzel, serif" font-size="5" font-weight="700" fill="#F3E5CE">0.0% ALC/VOL</text>
           </svg>`;
       }
 
       if (product.visualType === 'sodastream') {
         return `
-          <svg width="104" height="${height}" viewBox="0 0 104 164" aria-hidden="true">
-            <rect x="40" y="6" width="24" height="13" rx="2.5" fill="#1A1513" stroke="#E08A56" stroke-width="1.2" />
-            <path d="M42 19 L42 32 L24 44 L24 144 Q24 151 31 151 L73 151 Q80 151 80 144 L80 44 L62 32 L62 19 Z" fill="#4A220B" stroke="#E08A56" stroke-width="1.5" />
-            <circle cx="52" cy="64" r="10" fill="none" stroke="#E08A56" stroke-width="1.2" stroke-dasharray="2 2" />
-            <text x="52" y="67" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.5" font-weight="700" fill="#E08A56">SS</text>
-            <text x="52" y="88" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="10.5" font-weight="700" fill="#F7F2EA">EMBER &amp; ROOT</text>
-            <text x="52" y="104" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.2" font-weight="700" letter-spacing="0.8" fill="#E08A56">SODASTREAM</text>
-            <text x="52" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5" fill="#F5EFE6">CONCENTRATE</text>
-            <text x="52" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.5" font-weight="700" fill="#C4B8A8">500ML &bull; 0.0%</text>
+          <svg width="108" height="${height}" viewBox="0 0 108 164" aria-hidden="true">
+            <rect x="42" y="6" width="24" height="13" rx="2.5" fill="#1B0F08" stroke="#F3E5CE" stroke-width="1.2" />
+            <path d="M44 19 L44 32 L24 44 L24 144 Q24 151 31 151 L77 151 Q84 151 84 144 L84 44 L64 32 L64 19 Z" fill="#2E190E" stroke="#F3E5CE" stroke-width="1.5" />
+            <rect x="29" y="50" width="50" height="94" fill="none" stroke="#F3E5CE" stroke-width="0.8" opacity="0.75" />
+            <text x="54" y="64" text-anchor="middle" font-family="Cinzel, serif" font-size="4.8" fill="#F3E5CE">EST. 2026</text>
+            <text x="54" y="79" text-anchor="middle" font-family="Cinzel, serif" font-size="9.5" font-weight="700" fill="#FDF7EC">EMBER &amp; ROOT</text>
+            <text x="54" y="96" text-anchor="middle" font-family="Cinzel, serif" font-size="5.8" font-weight="700" letter-spacing="0.8" fill="#E2925B">SODASTREAM</text>
+            <text x="54" y="109" text-anchor="middle" font-family="Cinzel, serif" font-size="6.4" font-weight="700" fill="#FDF7EC">FIERY GINGER</text>
+            <text x="54" y="121" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4.8" fill="#D2C0A4">CONCENTRATE</text>
+            <text x="54" y="136" text-anchor="middle" font-family="Cinzel, serif" font-size="5" font-weight="700" fill="#F3E5CE">0.0% | 500ML e</text>
           </svg>`;
       }
 
       if (product.visualType === 'bundle') {
         return `
           <svg width="166" height="${height}" viewBox="0 0 166 160" aria-hidden="true">
-            <path d="M22 14 L38 14 L38 26 L26 36 L26 142 L14 142 L14 36 L22 26 Z" fill="#4A220B" stroke="#C86D3B" stroke-width="1.4" />
-            <rect x="46" y="42" width="28" height="100" rx="6" fill="#4A220B" stroke="#E08A56" stroke-width="1.4" />
-            <path d="M86 28 L98 28 L98 42 L90 52 L90 142 L82 142 L82 52 L86 42 Z" fill="#4A220B" stroke="#C86D3B" stroke-width="1.4" />
-            <path d="M114 16 L134 16 L134 28 L144 38 L144 142 L104 142 L104 38 L114 28 Z" fill="#4A220B" stroke="#E08A56" stroke-width="1.5" />
-            <text x="124" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6" font-weight="700" fill="#E08A56">SS</text>
+            <path d="M22 14 L38 14 L38 26 L26 36 L26 142 L14 142 L14 36 L22 26 Z" fill="#2E190E" stroke="#F3E5CE" stroke-width="1.4" />
+            <rect x="46" y="42" width="28" height="100" rx="6" fill="#2E190E" stroke="#F3E5CE" stroke-width="1.4" />
+            <path d="M86 28 L98 28 L98 42 L90 52 L90 142 L82 142 L82 52 L86 42 Z" fill="#2E190E" stroke="#F3E5CE" stroke-width="1.4" />
+            <path d="M114 16 L134 16 L134 28 L144 38 L144 142 L104 142 L104 38 L114 28 Z" fill="#2E190E" stroke="#F3E5CE" stroke-width="1.5" />
+            <text x="124" y="88" text-anchor="middle" font-family="Cinzel, serif" font-size="6" font-weight="700" fill="#F3E5CE">0.0%</text>
           </svg>`;
       }
 
+      /* 500ml Brown Glass Bottle wrapped in Full-Bleed Ornamental Label */
       return `
-        <svg width="104" height="${height}" viewBox="0 0 104 164" aria-hidden="true">
-          <rect x="40" y="6" width="24" height="13" rx="2.5" fill="#1A1513" stroke="#7A6356" stroke-width="1.2" />
-          <rect x="39" y="19" width="26" height="5" fill="${product.accent}" opacity="0.85" />
-          <path d="M42 24 L42 36 L24 48 L24 144 Q24 151 31 151 L73 151 Q80 151 80 144 L80 48 L62 36 L62 24 Z" fill="#4A220B" stroke="#C86D3B" stroke-width="1.5" />
-          <text x="52" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4.8" font-weight="700" letter-spacing="1" fill="#E08A56">EST. 2026</text>
-          <text x="52" y="88" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" font-weight="700" fill="#F7F2EA">EMBER &amp; ROOT</text>
-          <line x1="32" y1="95" x2="72" y2="95" stroke="#C86D3B" stroke-width="0.9" />
-          <text x="52" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.5" font-weight="700" fill="#F5EFE6">FIERY GINGER</text>
-          <text x="52" y="120" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4.8" fill="#C4B8A8">500ML BROWN GLASS</text>
-          <text x="52" y="134" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.5" font-weight="700" fill="#E08A56">0.0% ALC/VOL</text>
+        <svg width="108" height="${height}" viewBox="0 0 108 164" aria-hidden="true">
+          <rect x="42" y="6" width="24" height="13" rx="2.5" fill="#1B0F08" stroke="#F3E5CE" stroke-width="1.2" />
+          <path d="M44 19 L44 34 L24 46 L24 144 Q24 151 31 151 L77 151 Q84 151 84 144 L84 46 L64 34 L64 19 Z" fill="#2E190E" stroke="#F3E5CE" stroke-width="1.5" />
+          <rect x="29" y="50" width="50" height="94" fill="none" stroke="#F3E5CE" stroke-width="0.9" />
+          <rect x="31.5" y="52.5" width="45" height="89" fill="none" stroke="#F3E5CE" stroke-width="0.45" opacity="0.7" />
+          <text x="54" y="64" text-anchor="middle" font-family="Cinzel, serif" font-size="4.6" letter-spacing="1.2" fill="#F3E5CE">EST. 2026</text>
+          <text x="54" y="77" text-anchor="middle" font-family="Cinzel, serif" font-size="9.2" font-weight="700" fill="#FDF7EC">EMBER &amp; ROOT</text>
+          <text x="54" y="85" text-anchor="middle" font-family="Cinzel, serif" font-size="4.2" letter-spacing="1" fill="#D2C0A4">BOTANICAL APERITIF</text>
+          <ellipse cx="54" cy="100" rx="8" ry="10" fill="none" stroke="#F3E5CE" stroke-width="0.8" />
+          <text x="54" y="121" text-anchor="middle" font-family="Cinzel, serif" font-size="6.4" font-weight="700" fill="#FDF7EC">FIERY GINGER</text>
+          <text x="54" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4.1" fill="#D2C0A4">NON-ALCOHOLIC CONCENTRATE</text>
+          <line x1="33" y1="133.5" x2="75" y2="133.5" stroke="#F3E5CE" stroke-width="0.5" />
+          <text x="54" y="139.5" text-anchor="middle" font-family="Cinzel, serif" font-size="4.4" font-weight="700" fill="#FDF7EC">0.0% | 500ml e | 20 SERVES</text>
         </svg>`;
     }
 
@@ -1277,29 +1354,31 @@
       const grid = document.getElementById('productsGrid');
       grid.innerHTML = PRODUCTS.map(p => `
         <article class="product-card">
-          <div class="product-visual">
-            <span class="product-badge">${p.badge}</span>
-            ${renderProductVisualSVG(p, 168)}
-          </div>
-          <div class="product-body">
-            <div class="product-sku">${p.sku} &bull; ${p.abv}</div>
-            <h3 class="product-title">${p.name}</h3>
-            <p class="product-desc">${p.description}</p>
-            <div class="product-meta">
-              <span>${p.volume}</span>
-              <span>Transparent Label</span>
+          <div class="product-card-inner">
+            <div class="product-visual">
+              <span class="product-badge">${p.badge}</span>
+              ${renderProductVisualSVG(p, 168)}
             </div>
-            <div class="product-price-row">
-              <span class="price-now">${formatGBP(p.price)}</span>
-              <span class="price-unit">incl. VAT</span>
-            </div>
-            <div class="product-actions">
-              <button class="btn btn-primary btn-sm" type="button" onclick="addToCart('${p.id}')">
-                Add to Bag
-              </button>
-              <button class="btn btn-outline-light btn-sm" type="button" onclick="openLabelModal('${p.id}')">
-                Label &amp; Spec
-              </button>
+            <div class="product-body">
+              <div class="product-sku">${p.sku} &bull; ${p.abv}</div>
+              <h3 class="product-title">${p.name}</h3>
+              <p class="product-desc">${p.description}</p>
+              <div class="product-meta">
+                <span>${p.volume}</span>
+                <span>Ornamental Label</span>
+              </div>
+              <div class="product-price-row">
+                <span class="price-now">${formatGBP(p.price)}</span>
+                <span class="price-unit">incl. UK VAT</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary btn-sm" type="button" onclick="addToCart('${p.id}')">
+                  Add to Bag
+                </button>
+                <button class="btn btn-outline-cream btn-sm" type="button" onclick="openLabelModal('${p.id}')">
+                  Label &amp; Spec
+                </button>
+              </div>
             </div>
           </div>
         </article>
@@ -1316,7 +1395,7 @@
       const steps = document.getElementById('serveSteps');
 
       if (mode === 'glass') {
-        desc.textContent = '500ml brown glass bottle concentrate—mix 25ml per serve over ice.';
+        desc.textContent = '500ml brown glass bottle concentrate—mix 25ml per serve over ice (20 serves per bottle).';
         steps.innerHTML = `
           <li><span class="step-num">1</span><span><strong>Shake gently</strong> to re-suspend natural ginger and botanicals.</span></li>
           <li><span class="step-num">2</span><span>Pour <strong>25ml</strong> Ember &amp; Root over a glass filled with ice.</span></li>
@@ -1438,16 +1517,16 @@
       document.getElementById('shippingMeterFill').style.width = pct + '%';
       document.getElementById('shippingMeterText').textContent =
         subtotal === 0
-          ? 'Free shipping on orders over £45.00'
+          ? 'Free UK shipping on orders over £45.00'
           : remaining === 0
-            ? 'Unlocked: Free Tracked Shipping included!'
-            : `Add ${formatGBP(remaining)} more for free shipping`;
+            ? 'Unlocked: Free Tracked UK Shipping included!'
+            : `Add ${formatGBP(remaining)} more for free UK shipping`;
 
       const container = document.getElementById('cartItemsContainer');
       if (detailedItems.length === 0) {
         container.innerHTML = `
-          <div style="text-align:center; padding: 36px 12px; color: var(--ink-light-muted);">
-            <p style="margin-bottom: 14px;">Your emberandroot.store bag is currently empty.</p>
+          <div style="text-align:center; padding: 36px 12px; color: var(--cream-muted);">
+            <p style="margin-bottom: 14px;">Your embernroot.co.uk bag is currently empty.</p>
             <a href="#shop" class="btn btn-primary btn-sm" onclick="closeCartDrawer()">Browse the 5 Products</a>
           </div>`;
       } else {
@@ -1462,10 +1541,10 @@
                   <span style="font-size:0.84rem; font-weight:600;">${item.qty}</span>
                   <button type="button" onclick="changeQty('${item.id}', 1)">+</button>
                 </div>
-                <button type="button" style="font-size:0.75rem; color:#C48B74; text-decoration:underline;" onclick="removeCartItem('${item.id}')">Remove</button>
+                <button type="button" style="font-size:0.75rem; color:var(--copper-light); text-decoration:underline;" onclick="removeCartItem('${item.id}')">Remove</button>
               </div>
             </div>
-            <div style="text-align:right; font-weight:700; font-size:0.95rem;">
+            <div style="text-align:right; font-weight:700; font-size:0.95rem; color:var(--cream-bright);">
               ${formatGBP(item.lineTotal)}
             </div>
           </div>`).join('');
@@ -1507,23 +1586,23 @@
       if (!p) return;
       document.getElementById('labelModalTitle').textContent = `${p.name} — Label & Spec`;
       document.getElementById('labelModalBody').innerHTML = `
-        <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--border-dark);">
-          <div style="background:#15110E; padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-dark);">
+        <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--gold-line);">
+          <div style="background:var(--bg-umber-deep); padding:14px; border:1px solid var(--gold-line);">
             ${renderProductVisualSVG(p, 150)}
           </div>
           <div style="flex:1; min-width:220px;">
-            <div class="eyebrow" style="margin-bottom:4px;">${p.sku} &bull; ${p.abv}</div>
-            <h4 style="font-size:1.6rem; margin-bottom:6px;">${p.name}</h4>
-            <p style="font-size:0.88rem; color:var(--ink-light-muted); margin-bottom:10px;">${p.description}</p>
-            <div style="font-size:1.35rem; font-family:'Cormorant Garamond',serif; font-weight:700; color:var(--copper-light);">${formatGBP(p.price)}</div>
+            <div class="flourish-eyebrow" style="margin-bottom:4px;">${p.sku} &bull; ${p.abv}</div>
+            <h4 style="font-size:1.6rem; margin-bottom:6px; color:var(--cream-bright);">${p.name}</h4>
+            <p style="font-size:0.88rem; color:var(--cream-muted); margin-bottom:10px;">${p.description}</p>
+            <div style="font-size:1.45rem; font-family:'Cormorant Garamond',serif; font-weight:700; color:var(--cream-bright);">${formatGBP(p.price)}</div>
           </div>
         </div>
-        <div style="font-size:0.88rem; color:var(--ink-light-muted); display:grid; gap:10px; margin-bottom:18px;">
-          <div><strong style="color:var(--ink-light);">Format &amp; Label:</strong> ${p.subtitle} &bull; ${p.volume}</div>
-          <div><strong style="color:var(--ink-light);">Ingredients:</strong> ${p.ingredients}</div>
+        <div style="font-size:0.88rem; color:var(--cream-muted); display:grid; gap:10px; margin-bottom:18px;">
+          <div><strong style="color:var(--cream-bright);">Format &amp; Label:</strong> ${p.subtitle} &bull; ${p.volume}</div>
+          <div><strong style="color:var(--cream-bright);">Ingredients:</strong> ${p.ingredients}</div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button class="btn btn-outline-light" type="button" onclick="closeModal('labelModalBackdrop')">Close</button>
+          <button class="btn btn-outline-cream" type="button" onclick="closeModal('labelModalBackdrop')">Close</button>
           <button class="btn btn-primary" type="button" onclick="addToCart('${p.id}'); closeModal('labelModalBackdrop');">Add to Bag &mdash; ${formatGBP(p.price)}</button>
         </div>`;
       openModal('labelModalBackdrop');
@@ -1537,18 +1616,18 @@
     }
 
     function updateOrderSummaryPreview() {
-      const method = document.getElementById('oDeliveryMethod')?.value || 'Standard Tracked (2-3 Days)';
+      const method = document.getElementById('oDeliveryMethod')?.value || 'Royal Mail Tracked 48 (2-3 Days)';
       const extra = method.includes('Next Day') ? 3.00 : 0;
-      const { detailedItems, subtotal, discount, shipping, total } = computeTotals(extra);
+      const { detailedItems, discount, shipping, total } = computeTotals(extra);
       const box = document.getElementById('checkoutSummaryBox');
       if (!box) return;
 
       box.innerHTML = `
-        <div style="font-weight:700; margin-bottom:8px; color:var(--copper-light);">Order Summary (${detailedItems.reduce((a,b)=>a+b.qty,0)} items)</div>
+        <div style="font-family:'Cinzel',serif; font-weight:700; margin-bottom:8px; color:var(--cream-bright);">Order Summary (${detailedItems.reduce((a,b)=>a+b.qty,0)} items)</div>
         ${detailedItems.map(i => `<div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>${i.qty} &times; ${i.name}</span><span>${formatGBP(i.lineTotal)}</span></div>`).join('')}
-        ${discount > 0 ? `<div style="display:flex; justify-content:space-between; color:#77D39C; margin-top:6px;"><span>Promo (${state.promoCode})</span><span>-${formatGBP(discount)}</span></div>` : ''}
+        ${discount > 0 ? `<div style="display:flex; justify-content:space-between; color:#9BE3B4; margin-top:6px;"><span>Promo (${state.promoCode})</span><span>-${formatGBP(discount)}</span></div>` : ''}
         <div style="display:flex; justify-content:space-between; margin-top:6px;"><span>Shipping (${method})</span><span>${shipping === 0 ? 'FREE' : formatGBP(shipping)}</span></div>
-        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem; margin-top:8px; padding-top:8px; border-top:1px solid var(--border-dark);"><span>Total Due</span><span>${formatGBP(total)}</span></div>`;
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem; margin-top:8px; padding-top:8px; border-top:1px solid var(--gold-line); color:var(--cream-bright);"><span>Total Due</span><span>${formatGBP(total)}</span></div>`;
     }
 
     function handleOrderSubmit(e) {
@@ -1602,9 +1681,9 @@
         <div class="receipt-box">
           <div class="receipt-header">
             <div>
-              <div style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:#9B4E23; font-weight:700;">emberandroot.store</div>
+              <div style="font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:#9B4E23; font-weight:700;">embernroot.co.uk</div>
               <div style="font-family:'Cormorant Garamond',serif; font-size:1.65rem; font-weight:700;">Order ${order.id}</div>
-              <div style="font-size:0.8rem; color:#5A4E46;">Placed: ${order.date}</div>
+              <div style="font-size:0.8rem; color:#5C4332;">Placed: ${order.date}</div>
             </div>
             <div style="text-align:right; font-size:0.82rem;">
               <strong>Ship To:</strong><br />
@@ -1619,14 +1698,14 @@
             <div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span>${formatGBP(order.subtotal)}</span></div>
             ${order.discount > 0 ? `<div style="display:flex; justify-content:space-between; color:#1E6F43;"><span>Discount</span><span>-${formatGBP(order.discount)}</span></div>` : ''}
             <div style="display:flex; justify-content:space-between;"><span>Shipping (${order.deliveryMethod})</span><span>${order.shipping === 0 ? 'FREE' : formatGBP(order.shipping)}</span></div>
-            <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:700; padding-top:8px; margin-top:4px; border-top:1px solid rgba(26,20,18,0.2);">
+            <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:700; padding-top:8px; margin-top:4px; border-top:1px solid rgba(38,22,13,0.25);">
               <span>Total Paid (${order.paymentMethod})</span><span>${formatGBP(order.total)}</span>
             </div>
           </div>
-          ${order.notes ? `<p style="margin-top:12px; font-size:0.8rem; color:#5A4E46;"><strong>Note:</strong> ${order.notes}</p>` : ''}
+          ${order.notes ? `<p style="margin-top:12px; font-size:0.8rem; color:#5C4332;"><strong>Note:</strong> ${order.notes}</p>` : ''}
         </div>
         <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
-          <button class="btn btn-outline-light" type="button" onclick="closeModal('receiptModalBackdrop')">Done</button>
+          <button class="btn btn-outline-cream" type="button" onclick="closeModal('receiptModalBackdrop')">Done</button>
           <button class="btn btn-primary" type="button" onclick="closeModal('receiptModalBackdrop'); openOrdersModal();">View All Orders</button>
         </div>`;
     }
@@ -1634,23 +1713,23 @@
     function openOrdersModal() {
       const box = document.getElementById('ordersListContainer');
       if (state.orders.length === 0) {
-        box.innerHTML = `<p style="color:var(--ink-light-muted); text-align:center; padding:24px 0;">No orders placed yet in this browser. Add any of the 5 Ember &amp; Root products to place an order.</p>`;
+        box.innerHTML = `<p style="color:var(--cream-muted); text-align:center; padding:24px 0;">No orders placed yet in this browser. Add any of the 5 Ember &amp; Root products to place an order.</p>`;
       } else {
         box.innerHTML = state.orders.map((o, idx) => `
           <div class="order-history-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
               <div>
-                <strong style="font-size:1rem;">${o.id}</strong>
-                <span style="font-size:0.8rem; color:var(--ink-light-muted); margin-left:8px;">${o.date}</span>
+                <strong style="font-size:1rem; color:var(--cream-bright);">${o.id}</strong>
+                <span style="font-size:0.8rem; color:var(--cream-muted); margin-left:8px;">${o.date}</span>
               </div>
               <span class="status-pill">${o.status}</span>
             </div>
-            <div style="font-size:0.86rem; color:var(--ink-light-muted); margin-bottom:8px;">
+            <div style="font-size:0.86rem; color:var(--cream-muted); margin-bottom:8px;">
               ${o.items.map(i => `${i.qty}× ${i.name}`).join(', ')}
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="color:var(--copper-light);">Total: ${formatGBP(o.total)}</strong>
-              <button class="btn btn-outline-light btn-sm" type="button" onclick="closeModal('ordersModalBackdrop'); renderReceipt(state.orders[${idx}]); openModal('receiptModalBackdrop');">
+              <strong style="color:var(--cream-bright);">Total: ${formatGBP(o.total)}</strong>
+              <button class="btn btn-outline-cream btn-sm" type="button" onclick="closeModal('ordersModalBackdrop'); renderReceipt(state.orders[${idx}]); openModal('receiptModalBackdrop');">
                 View Receipt
               </button>
             </div>
@@ -1664,9 +1743,9 @@
       const name = document.getElementById('cName').value.trim();
       const topic = document.getElementById('cTopic').value;
       const fb = document.getElementById('contactFeedback');
-      fb.textContent = `Thank you, ${name}. Your ${topic} message has been logged for emberandroot.store.`;
+      fb.textContent = `Thank you, ${name}. Your ${topic} message has been logged for emberNroot.co.uk.`;
       e.target.reset();
-      showToast('Message sent to emberandroot.store.');
+      showToast('Message sent to emberNroot.co.uk.');
     }
 
     function showToast(message) {
@@ -1687,7 +1766,6 @@
       link.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open'));
     });
 
-    document.getElementById('heroBottleMount').innerHTML = renderProductVisualSVG(PRODUCTS[0], 220);
     renderProducts();
     setServeMode('glass');
     updateCartUI();
