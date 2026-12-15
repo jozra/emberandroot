@@ -1,8 +1,13 @@
 {
   "brand": "EMBER & ROOT",
-  "domain": "emberandroot.store",
-  "label_style": "transparent-borders",
+  "domain": "embernroot.co.uk",
+  "hosting": "Cloudflare Pages",
+  "label_style": "full-bleed-ornamental",
   "abv": "0.0% ALC/VOL",
+  "contacts": {
+    "orders": "orders@embernroot.co.uk",
+    "trade": "trade@embernroot.co.uk"
+  },
   "formats": [
     "500ml brown glass bottle",
     "330ml ready-to-drink can (sparkling water mix)",
