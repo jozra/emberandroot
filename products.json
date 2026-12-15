@@ -1,0 +1,49 @@
+{
+  "brand": "EMBER & ROOT",
+  "domain": "emberandroot.store",
+  "label_style": "transparent-borders",
+  "abv": "0.0% ALC/VOL",
+  "formats": [
+    "500ml brown glass bottle",
+    "330ml ready-to-drink can (sparkling water mix)",
+    "330ml ready-to-drink bottle (sparkling water mix)",
+    "SodaStream concentrate"
+  ],
+  "products": [
+    {
+      "id": "er-500-glass",
+      "sku": "ER-500-BG",
+      "name": "Fiery Ginger 500ml Brown Bottle",
+      "volume": "500ml (20 Serves)",
+      "price_gbp": 22.0
+    },
+    {
+      "id": "er-330-can",
+      "sku": "ER-330-CAN",
+      "name": "Fiery Ginger 330ml Sparkling Can",
+      "volume": "330ml Ready-to-Drink",
+      "price_gbp": 3.8
+    },
+    {
+      "id": "er-330-bottle",
+      "sku": "ER-330-BTL",
+      "name": "Fiery Ginger 330ml Sparkling Bottle",
+      "volume": "330ml Ready-to-Drink",
+      "price_gbp": 4.2
+    },
+    {
+      "id": "er-sodastream",
+      "sku": "ER-SS-CONC",
+      "name": "SodaStream Botanical Concentrate",
+      "volume": "500ml Concentrate",
+      "price_gbp": 21.0
+    },
+    {
+      "id": "er-mixed-pack",
+      "sku": "ER-PACK-05",
+      "name": "Complete 3-Format Aperitif Pack",
+      "volume": "Multi-Format Bundle",
+      "price_gbp": 54.0
+    }
+  ]
+}
