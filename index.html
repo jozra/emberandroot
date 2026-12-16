@@ -380,6 +380,23 @@
       padding: 26px 18px; display: flex; align-items: center; justify-content: center;
       position: relative; min-height: 230px; border-bottom: 1px solid var(--gold-line);
     }
+    .product-photo {
+      height: 232px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    }
+    .hero-photo {
+      width: 100%;
+      max-width: 340px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
     .product-badge {
       position: absolute; top: 12px; left: 12px;
       background: var(--bg-umber-deep); border: 1px solid var(--gold-line-strong);
@@ -647,7 +664,7 @@
   <!-- Top Announcement Bar -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <span><strong>EMBERNROOT.CO.UK</strong> &bull; 500ML BROWN GLASS &bull; 330ML RTD CAN &amp; BOTTLE &bull; SODASTREAM CONCENTRATE</span>
+      <span><strong>EMBERNROOT.CO.UK</strong> &bull; 500ML BROWN GLASS &bull; 330ML RTD CAN &bull; 500ML RTD BOTTLE &bull; SODASTREAM CONCENTRATE</span>
       <span>FREE UK SHIPPING OVER <strong>&pound;45</strong> &bull; CODE <strong>RITUAL10</strong> FOR 10% OFF</span>
     </div>
   </div>
@@ -704,7 +721,7 @@
               <h1>The 6 PM ritual, <em>unapologetically</em> fiery.</h1>
               <p class="hero-copy">
                 Crafted with raw apple cider vinegar, wild blossom honey, cold-pressed ginger juice, and slow chilli warmth.
-                Available across the UK in <strong>500ml brown glass bottles</strong>, <strong>330ml ready-to-drink cans &amp; bottles</strong> with sparkling water, and <strong>SodaStream concentrate</strong>.
+                Available across the UK in <strong>500ml brown glass bottles</strong>, <strong>330ml ready-to-drink cans</strong> and <strong>500ml premixed bottles</strong> with sparkling water, and <strong>SodaStream concentrate</strong>.
               </p>
               <div class="hero-ctas">
                 <a href="#shop" class="btn btn-primary">Shop the 5 Products</a>
@@ -716,7 +733,7 @@
                 <span>&bull;</span>
                 <span>500ML e &bull; 20 SERVES</span>
                 <span>&bull;</span>
-                <span>330ML RTD &amp; SODASTREAM</span>
+                <span>330ML CAN &bull; 500ML RTD &bull; SODASTREAM</span>
               </div>
             </div>
 
@@ -728,20 +745,7 @@
                 <svg class="corner-ornament corner-bl"><use href="#corner-flourish"></use></svg>
                 <svg class="corner-ornament corner-br"><use href="#corner-flourish"></use></svg>
 
-                <div class="fl-est">&#10087; EST. 2026 &#10087;</div>
-                <div class="fl-title">EMBER &amp; ROOT</div>
-                <div class="fl-sub">&#10087; BOTANICAL APERITIF &#10087;</div>
-
-                <div class="fl-emblem">
-                  <svg width="118" height="118" style="color: var(--cream-bright);">
-                    <use href="#emblem-woodcut"></use>
-                  </svg>
-                </div>
-
-                <div class="fl-variant">&#10087; FIERY GINGER &#10087;</div>
-                <div class="fl-botanicals">Raw Apple Cider Vinegar &bull; Blossom Honey &bull; Chilli Heat</div>
-                <div class="fl-conc">NON-ALCOHOLIC CONCENTRATE</div>
-                <div class="fl-bottom-bar">0.0% ALC/VOL &nbsp;|&nbsp; 500ml e &nbsp;|&nbsp; 20 SERVES</div>
+                <img class="hero-photo" src="images/ember-root-500-brown.jpg" alt="Ember &amp; Root Fiery Ginger 500ml brown glass bottle" />
 
                 <div style="margin-top: 14px;">
                   <button class="btn btn-primary btn-sm" type="button" onclick="addToCart('er-500-glass')">
@@ -840,7 +844,7 @@
           <div class="flourish-eyebrow">embernroot.co.uk &bull; 5 Store Products</div>
           <h2 class="section-title" style="color: var(--cream-bright);">Shop Ember &amp; Root</h2>
           <p class="section-lead">
-            Featuring our 500ml brown glass bottle, 330ml ready-to-drink can and bottle (mixed with sparkling water), and SodaStream concentrate.
+            Featuring our 500ml brown glass bottle, 330ml ready-to-drink can, 500ml premixed bottle (both mixed with sparkling water), and SodaStream concentrate.
           </p>
         </div>
         <button class="btn btn-outline-cream" type="button" onclick="openCartDrawer()">
@@ -896,7 +900,7 @@
               <ul>
                 <li><strong>500ml Brown Glass &amp; SodaStream Concentrate:</strong> Shake gently. Mix 25ml concentrate with 150ml sparkling or SodaStream-carbonated water over ice.</li>
                 <li><strong>330ml Ready-to-Drink Can &amp; Bottle:</strong> Ready mixed with sparkling water. Chill well, gently invert, and serve cold.</li>
-                <li><strong>Ingredients:</strong> Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root Extract, Chilli Extract (plus sparkling water in 330ml RTD).</li>
+                <li><strong>Ingredients:</strong> Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root Extract, Chilli Extract (plus sparkling water in the ready-to-drink formats).</li>
               </ul>
             </div>
           </div>
@@ -928,7 +932,7 @@
       <div class="flourish-eyebrow">embernroot.co.uk &bull; UK Enquiries &amp; Wholesale</div>
       <h2 class="section-title" style="color: var(--cream-bright);">Contact Ember &amp; Root</h2>
       <p class="section-lead">
-        Reach out for UK order support, 330ml RTD &amp; 500ml bottle stockist enquiries, or SodaStream concentrate distribution.
+        Reach out for UK order support, 330ml can &amp; 500ml bottle stockist enquiries, or SodaStream concentrate distribution.
       </p>
 
       <div class="contact-grid">
@@ -940,7 +944,7 @@
             </div>
             <div class="contact-item">
               <h4>Trade, Hospitality &amp; SodaStream Stockists</h4>
-              <p><strong>Email:</strong> trade@embernroot.co.uk<br />Available in 500ml brown glass, 330ml RTD cans &amp; bottles, and SodaStream concentrate.</p>
+              <p><strong>Email:</strong> trade@embernroot.co.uk<br />Available in 500ml brown glass, 330ml RTD cans, 500ml premixed bottles, and SodaStream concentrate.</p>
             </div>
             <div class="contact-item">
               <h4>Official UK Storefront</h4>
@@ -1021,7 +1025,7 @@
           <ul>
             <li><a href="#shop" onclick="quickAddAndOpen('er-500-glass')">500ml Brown Glass Bottle</a></li>
             <li><a href="#shop" onclick="quickAddAndOpen('er-330-can')">330ml RTD Sparkling Can</a></li>
-            <li><a href="#shop" onclick="quickAddAndOpen('er-330-bottle')">330ml RTD Sparkling Bottle</a></li>
+            <li><a href="#shop" onclick="quickAddAndOpen('er-500-bottle')">500ml Premixed Bottle</a></li>
             <li><a href="#shop" onclick="quickAddAndOpen('er-sodastream')">SodaStream Concentrate</a></li>
             <li><a href="#shop" onclick="quickAddAndOpen('er-mixed-pack')">Complete 3-Format Pack</a></li>
           </ul>
@@ -1141,6 +1145,7 @@
         abv: '0.0% ALC/VOL',
         price: 22.00,
         visualType: 'glass500',
+        image: 'images/ember-root-500-brown.jpg',
         ingredients: 'Raw Apple Cider Vinegar (45%), Blossom Honey (28%), Cold-Pressed Ginger Juice (24%), Ginger Root Extract, Chilli Extract.'
       },
       {
@@ -1154,19 +1159,21 @@
         abv: '0.0% ALC/VOL',
         price: 3.80,
         visualType: 'can330',
+        image: 'images/ember-root-330-can.jpg',
         ingredients: 'Sparkling Water, Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root & Chilli Extracts.'
       },
       {
-        id: 'er-330-bottle',
-        sku: 'ER-330-BTL',
-        badge: '330ml RTD Bottle',
-        name: 'Fiery Ginger 330ml Sparkling Bottle',
-        subtitle: '330ml Ready-to-Drink Bottle • Mixed with Sparkling Water',
-        description: 'Single-serve ready-to-drink botanical aperitif mixed with sparkling water in a 330ml brown glass bottle.',
-        volume: '330ml Ready-to-Drink',
+        id: 'er-500-bottle',
+        sku: 'ER-500-BTL',
+        badge: '500ml RTD Bottle',
+        name: 'Fiery Ginger 500ml Premixed Bottle',
+        subtitle: '500ml Ready-to-Drink • Classic Lemonade Bottle',
+        description: 'Ready-to-drink botanical aperitif pre-mixed with sparkling water in a 500ml classic clear glass lemonade bottle.',
+        volume: '500ml Ready-to-Drink',
         abv: '0.0% ALC/VOL',
-        price: 4.20,
+        price: 5.95,
         visualType: 'bottle330',
+        image: 'images/ember-root-500-clear.jpg',
         ingredients: 'Sparkling Water, Raw Apple Cider Vinegar, Blossom Honey, Cold-Pressed Ginger Juice, Ginger Root & Chilli Extracts.'
       },
       {
@@ -1187,13 +1194,14 @@
         sku: 'ER-PACK-05',
         badge: 'Bundle • All Formats',
         name: 'Complete 3-Format Aperitif Pack',
-        subtitle: '500ml Brown Glass + 330ml RTD Can & Bottle + SodaStream',
-        description: 'Experience all formats from embernroot.co.uk: 1× 500ml brown glass bottle, 2× 330ml RTD cans, 2× 330ml RTD bottles, and 1× SodaStream concentrate.',
+        subtitle: '500ml Brown Glass + 330ml Can & 500ml Bottle + SodaStream',
+        description: 'Experience all formats from embernroot.co.uk: 1× 500ml brown glass bottle, 2× 330ml RTD cans, 2× 500ml RTD bottles, and 1× SodaStream concentrate.',
         volume: 'Multi-Format Bundle',
         abv: '0.0% ALC/VOL',
         price: 54.00,
         visualType: 'bundle',
-        ingredients: '1× 500ml Brown Glass, 2× 330ml RTD Cans, 2× 330ml RTD Bottles, 1× SodaStream Concentrate (0.0% ALC/VOL).'
+        image: 'images/ember-root-500-brown.jpg',
+        ingredients: '1× 500ml Brown Glass, 2× 330ml RTD Cans, 2× 500ml RTD Bottles, 1× SodaStream Concentrate (0.0% ALC/VOL).'
       }
     ];
 
@@ -1203,7 +1211,7 @@
     const STRIPE_LINKS = {
       'er-500-glass': 'https://buy.stripe.com/test_fZufZgfNOg387fi9Eiawo00',
       'er-330-can': 'https://buy.stripe.com/test_eVqaEWgRS4kq57adUyawo01',
-      'er-330-bottle': 'https://buy.stripe.com/test_14AbJ08lmbMS6becQuawo02',
+      'er-500-bottle': 'https://buy.stripe.com/test_fZu28qgRS2ci2Z25o2awo05',
       'er-sodastream': 'https://buy.stripe.com/test_bJe5kCeJK3gm57a5o2awo03',
       'er-mixed-pack': 'https://buy.stripe.com/test_cNiaEW4562ci6be03Iawo04'
     };
@@ -1249,6 +1257,9 @@
     }
 
     function renderProductVisualSVG(product, height = 168) {
+      if (product.image) {
+        return `<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy" />`;
+      }
       if (product.visualType === 'can330') {
         return `
           <svg width="96" height="${height}" viewBox="0 0 96 164" aria-hidden="true">
@@ -1377,7 +1388,7 @@
           <li><span class="step-num">3</span><span>Top with <strong>150ml</strong> chilled sparkling water or tonic and garnish with lime.</span></li>
         `;
       } else if (mode === 'rtd') {
-        desc.textContent = '330ml ready-to-drink can and bottle—already blended with sparkling water.';
+        desc.textContent = '330ml can and 500ml bottle, ready to drink—already blended with sparkling water.';
         steps.innerHTML = `
           <li><span class="step-num">1</span><span><strong>Chill thoroughly</strong> in the refrigerator before serving.</span></li>
           <li><span class="step-num">2</span><span>Gently invert once to distribute natural botanicals evenly.</span></li>
@@ -1674,14 +1685,45 @@
       openModal('ordersModalBackdrop');
     }
 
-    function handleContactSubmit(e) {
+    // Formspree endpoint for the contact form (delivers to the Ember & Root inbox).
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/REPLACE_WITH_FORM_ID';
+
+    async function handleContactSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('cName').value.trim();
-      const topic = document.getElementById('cTopic').value;
+      const form = e.target;
       const fb = document.getElementById('contactFeedback');
-      fb.textContent = `Thank you, ${name}. Your ${topic} message has been logged for emberNroot.co.uk.`;
-      e.target.reset();
-      showToast('Message sent to emberNroot.co.uk.');
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const topic = document.getElementById('cTopic').value;
+      const orderRef = document.getElementById('cOrderRef').value.trim();
+      const message = document.getElementById('cMessage').value.trim();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      fb.textContent = '';
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            topic: topic,
+            order_reference: orderRef,
+            message: message,
+            _subject: `Ember & Root enquiry: ${topic}`
+          })
+        });
+        if (!res.ok) throw new Error('send failed');
+        fb.textContent = `Thank you, ${name}. Your ${topic} message has been sent to Ember & Root — we will reply to ${email}.`;
+        form.reset();
+        showToast('Message sent to Ember & Root.');
+      } catch (err) {
+        fb.textContent = 'Sorry, your message could not be sent just now. Please email hello@embernroot.co.uk instead.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      }
     }
 
     function showToast(message) {
